@@ -1,0 +1,15 @@
+:root {
+  --night:#172521; --deep:#12221c; --ink:#172521; --muted:#4e5e56;
+  --paper:#f2f1e9; --line:#bdc5b7; --white:#f2f1e9; --accent:#d5ec98; --bright:#d5ec98;
+}
+html {scroll-behavior:smooth}
+.detail-mark {width:34px;height:34px}
+.detail-header {border-color:#52665a}
+.detail-hero {background:var(--paper);color:var(--ink)}
+.detail-hero .eyebrow,.detail-hero p:not(.eyebrow) {color:#315f51}
+.detail-hero .button-outline {color:var(--ink);border-color:#657971}
+.detail-hero .button-outline:hover {background:#dce7d7}
+.detail-hero .button-accent {background:var(--ink);color:var(--white)}
+.detail-hero h1 {letter-spacing:-.07em}
+.detail-note {background:#e5e8dc;border-color:#487b67}
+@media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
