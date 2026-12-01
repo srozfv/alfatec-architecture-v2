@@ -117,104 +117,104 @@ function partFaces(item, view) {
 
 const buildingDetails = {
   "1905": [
-    "https://thegranum.ru/ten-1905",
     [
-      [
-        0,
-        0.55,
-        "Остекление первых этажей",
-        "Крупные витражи разделены светлыми простенками.",
-        "1905.webp"
-      ],
-      [
-        2,
-        0.7,
-        "Высотная часть",
-        "На общем виде читается вертикальный рисунок башни.",
-        "1905-side.webp"
-      ]
+      0,
+      0.55,
+      "Остекление первых этажей",
+      "Крупные витражи разделены светлыми простенками.",
+      "1905.webp"
+    ],
+    [
+      2,
+      0.7,
+      "Высотная часть",
+      "На общем виде читается вертикальный рисунок башни.",
+      "1905-side.webp"
     ]
   ],
   "clever": [
-    "https://about.photo/clever/",
     [
-      [
-        0,
-        0.73,
-        "Светлые пояса башни",
-        "Горизонтальные пояса разбивают тёмный фасад на крупные участки.",
-        "clever-fibre.jpg"
-      ],
-      [
-        1,
-        0.38,
-        "Нижние этажи",
-        "Со стороны аллеи видны витражи и чередование стекла с облицовкой.",
-        "clever-detail.jpg"
-      ]
+      0,
+      0.73,
+      "Светлые пояса башни",
+      "Горизонтальные пояса разбивают тёмный фасад на крупные участки.",
+      "clever-fibre.jpg"
+    ],
+    [
+      1,
+      0.38,
+      "Нижние этажи",
+      "Со стороны аллеи видны витражи и чередование стекла с облицовкой.",
+      "clever-detail.jpg"
     ]
   ],
   "kandinsky": [
-    "https://prorus.ru/projects/zhk-kandinskij-v-ekaterinburge/",
     [
-      [
-        1,
-        0.64,
-        "Выступающие витражи",
-        "Остеклённые выступы добавляют глубину плоскости фасада.",
-        "kandinsky-detail.jpg"
-      ],
-      [
-        2,
-        0.5,
-        "Верхний карниз",
-        "Вынесенный карниз завершает верхний объём здания.",
-        "kandinsky.jpg"
-      ]
+      1,
+      0.64,
+      "Выступающие витражи",
+      "Остеклённые выступы добавляют глубину плоскости фасада.",
+      "kandinsky-detail.jpg"
+    ],
+    [
+      2,
+      0.5,
+      "Верхний карниз",
+      "Вынесенный карниз завершает верхний объём здания.",
+      "kandinsky.jpg"
     ]
   ],
   "kazan": [
-    "https://commons.wikimedia.org/wiki/Category:Azure_Skies_(Kazan)",
     [
-      [
-        1,
-        0.53,
-        "Горизонтальные пояса",
-        "Пояса делят округлый фасад на крупные участки.",
-        "kazan.jpg"
-      ],
-      [
-        2,
-        0.5,
-        "Завершение башни",
-        "В верхней части заметны закругление и более плотный рисунок поясов.",
-        "kazan-detail.jpg"
-      ],
-      [0,0.5,"Входная группа","Вход выделен отдельным объёмом на уровне улицы.","https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C._%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%C2%AB%D0%9B%D0%B0%D0%B7%D1%83%D1%80%D0%BD%D1%8B%D0%B5_%D0%BD%D0%B5%D0%B1%D0%B5%D1%81%D0%B0%C2%BB_(1).JPG/1280px-%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C._%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%C2%AB%D0%9B%D0%B0%D0%B7%D1%83%D1%80%D0%BD%D1%8B%D0%B5_%D0%BD%D0%B5%D0%B1%D0%B5%D1%81%D0%B0%C2%BB_(1).JPG","https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C._%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%C2%AB%D0%9B%D0%B0%D0%B7%D1%83%D1%80%D0%BD%D1%8B%D0%B5_%D0%BD%D0%B5%D0%B1%D0%B5%D1%81%D0%B0%C2%BB_(1).JPG"]
+      1,
+      0.53,
+      "Горизонтальные пояса",
+      "Пояса делят округлый фасад на крупные участки.",
+      "kazan.jpg"
+    ],
+    [
+      2,
+      0.5,
+      "Завершение башни",
+      "В верхней части заметны закругление и более плотный рисунок поясов.",
+      "kazan-detail.jpg"
+    ],
+    [
+      0,
+      0.5,
+      "Входная группа",
+      "Вход выделен отдельным объёмом на уровне улицы.",
+      "kazan-entry-commons.webp",
+      "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C._%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%C2%AB%D0%9B%D0%B0%D0%B7%D1%83%D1%80%D0%BD%D1%8B%D0%B5_%D0%BD%D0%B5%D0%B1%D0%B5%D1%81%D0%B0%C2%BB_(1).JPG"
     ]
   ],
   "lenina": [
-    "https://prinzip.su/flats/l8/",
     [
-      [
-        2,
-        0.53,
-        "Светлые простенки",
-        "Светлая сетка обрамляет тёмные оконные проёмы.",
-        "lenina-detail.jpg"
-      ],
-      [
-        3,
-        0.78,
-        "Ступенчатый силуэт",
-        "Корпуса разной высоты формируют ступенчатый силуэт комплекса.",
-        "lenina.jpg"
-      ]
+      2,
+      0.53,
+      "Светлые простенки",
+      "Светлая сетка обрамляет тёмные оконные проёмы.",
+      "lenina-detail.jpg"
+    ],
+    [
+      3,
+      0.78,
+      "Ступенчатый силуэт",
+      "Корпуса разной высоты формируют ступенчатый силуэт комплекса.",
+      "lenina.jpg"
     ]
   ]
 };
 
-function draw(canvas, model, view, {finish, featured} = {}) {
+const facadeFinishes = {
+  clever:{frame:'#c5c6ab', glass:'#527376', trim:'#dad4b6', spacing:.18},
+  kandinsky:{frame:'#b6a387', glass:'#526373', trim:'#a77e58', spacing:.22},
+  '1905':{frame:'#cbc5b2', glass:'#658597', trim:'#d7d4be', spacing:.26},
+  kazan:{frame:'#a8bdce', glass:'#6e9aaf', trim:'#a9cadd', spacing:.08},
+  lenina:{frame:'#d8cfb9', glass:'#526d7d', trim:'#ded7c3', spacing:.24}
+};
+
+function draw(canvas, model, view, {finish, featured, real} = {}) {
   if (!canvas.clientWidth || !canvas.clientHeight) return;
   const context = canvas.getContext('2d');
   if (!context) return;
@@ -251,6 +251,17 @@ function draw(canvas, model, view, {finish, featured} = {}) {
     context.lineWidth=size;
     context.stroke();
   }
+  if(real) {
+    const shadow=context.createRadialGradient(width*.51,ground,0,width*.51,ground,width*.28);
+    shadow.addColorStop(0,'#000a');
+    shadow.addColorStop(1,'#0000');
+    context.save();
+    context.translate(0,ground*.79);
+    context.scale(1,.21);
+    context.fillStyle=shadow;
+    context.fillRect(0,ground-width*.3,width,width*.6);
+    context.restore();
+  }
   line([width*.065,ground],[width*.935,ground],'#72b6b579');
   for(let i=1;i<20;i++) {
     const x=width*.065+width*.87*i/20;
@@ -262,6 +273,15 @@ function draw(canvas, model, view, {finish, featured} = {}) {
     const corners=face.plot.map(screen);
     path(corners,true);
     context.fillStyle=finish && face.kind==='wall' && face.index===0 ? finish.color : face.color;
+    if(real) {
+      const bottom=Math.max(...corners.map(([,y])=>y));
+      const top=Math.min(...corners.map(([,y])=>y));
+      const gradient=context.createLinearGradient(0,top,0,Math.max(top+1,bottom));
+      gradient.addColorStop(0,face.kind==='roof'?'#9aacac':face.color);
+      gradient.addColorStop(.42,face.color);
+      gradient.addColorStop(1,face.kind==='roof'?'#435754':'#19282d');
+      context.fillStyle=gradient;
+    }
     context.fill();
     context.strokeStyle=face.index===featured?'#d5ec98':'#add3ce';
     context.lineWidth=1.05;
@@ -284,6 +304,28 @@ function draw(canvas, model, view, {finish, featured} = {}) {
         line(joint(.01,top-.10/rows),joint(.99,top-.10/rows),'#ffffff2c',.7);
       }
       return;
+    }
+    if(real) {
+      const {rows,cols}=face;
+      for(let row=0; row<rows; row++) {
+        const y=(row+.16)/rows, top=(row+.89)/rows;
+        for(let col=0; col<cols; col++) {
+          const left=(col+real.spacing/2)/cols, right=(col+1-real.spacing/2)/cols;
+          const q=[joint(left,y),joint(right,y),joint(right,top),joint(left,top)];
+          const seed=(row*19+col*13+face.index*7)%23;
+          path(q,true);
+          const reflection=context.createLinearGradient(...q[3],...q[1]);
+          reflection.addColorStop(0,seed<2?'#b9a37f':real.glass);
+          reflection.addColorStop(.48,seed<2?'#7b6651':'#3e5b68');
+          reflection.addColorStop(1,'#13252e');
+          context.fillStyle=reflection;
+          context.fill();
+          line(q[0],q[1],real.frame,.65);
+          line(q[2],q[3],'#e8f4ec79',.45);
+          if(cols<10 && scale>36) line(joint((left+right)/2,y),joint((left+right)/2,top),'#c3d6d05e',.45);
+        }
+        if(row%3===0) line(joint(0,row/rows),joint(1,row/rows),real.trim,.65);
+      }
     }
     for(let i=1;i<face.rows;i++) line(joint(0,i/face.rows),joint(1,i/face.rows),'#9bc7ce54',.65);
     for(let i=1;i<face.cols;i++) line(joint(i/face.cols,0),joint(i/face.cols,1),face.pillars?'#c2d7d4be':'#9bc7ce65',face.pillars?1.8:.7);
@@ -343,7 +385,7 @@ function mountBuilding(root) {
   const key=root.dataset.buildingModel;
   const model=models[key];
   const assembly=assemblies[key];
-  const [source,points]=buildingDetails[key] || [];
+  const points=buildingDetails[key];
   if (!model || !assembly || !points) return;
   root.innerHTML=`
     <div class="building-stage">
@@ -359,7 +401,17 @@ function mountBuilding(root) {
       </div>
     </div>
     <div class="building-parts" hidden><p>${model.description}</p><ul>${assembly.labels.map(label=>`<li>${label}</li>`).join('')}</ul></div>
-    <div class="building-feature" hidden><img alt="" decoding="async"><div><p class="feature-title"></p><p class="feature-copy"></p><p class="feature-credit" hidden><a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C._%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%C2%AB%D0%9B%D0%B0%D0%B7%D1%83%D1%80%D0%BD%D1%8B%D0%B5_%D0%BD%D0%B5%D0%B1%D0%B5%D1%81%D0%B0%C2%BB_(1).JPG">Фото: MarSaf / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><a href="${source}">Дополнительные ракурсы</a><button type="button" class="feature-close">Закрыть</button></div></div>`;
+    <div class="building-feature" hidden>
+      <img alt="" decoding="async">
+      <div>
+        <p class="feature-title"></p><p class="feature-copy"></p>
+        <p class="feature-credit" hidden><a></a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · уменьшенный снимок</p>
+        <div class="feature-actions">
+          <a class="photo-action" data-photo-jump href="${document.getElementById('gallery') ? '#gallery' : '#photos-'+key}">Дополнительные ракурсы</a>
+          <button type="button" class="photo-action feature-close">Закрыть</button>
+        </div>
+      </div>
+    </div>`;
   const canvas=root.querySelector('canvas');
   const turn=root.querySelector('[data-turn]');
   const split=root.querySelector('[data-split]');
@@ -387,7 +439,7 @@ function mountBuilding(root) {
       return {...item,x:item.x+x*separation,z:item.z+z*separation,bottom:item.bottom+y*separation,height:item.height+y*separation};
     });
     const view=orbitView(yaw);
-    const projectPoint=draw(canvas,{parts:parted},view,{featured:points[selectedPoint]?.[0]});
+    const projectPoint=draw(canvas,{parts:parted},view,{featured:points[selectedPoint]?.[0],real:facadeFinishes[key]});
     if (projectPoint) {
       const [x,z]=view.toward;
       markers.forEach((marker,index)=>{
@@ -434,13 +486,21 @@ function mountBuilding(root) {
       feature.querySelector('.feature-title').textContent=name;
       feature.querySelector('.feature-copy').textContent=copy;
       const image=feature.querySelector('img');
-      image.onerror=credit ? ()=>{image.onerror=null;image.src='assets/kazan-street.jpg';feature.querySelector('.feature-credit').hidden=true;} : null;
-      image.src=credit ? photo : 'assets/'+photo;
+      if (credit) {
+        const attribution=feature.querySelector('.feature-credit a');
+        attribution.href=credit;
+        attribution.textContent='Фото: MarSaf / Wikimedia Commons';
+      }
+      image.src='assets/'+photo;
       image.alt=name+' — '+model.name;
     }
     schedule();
   }
   markers.forEach((marker,index)=>marker.addEventListener('click',()=>showPoint(index===selectedPoint?-1:index)));
+  feature.querySelector('[data-photo-jump]').addEventListener('click', event=>{
+    const target=document.getElementById(event.currentTarget.hash.slice(1));
+    if (target?.classList.contains('portfolio-photo-group')) target.open=true;
+  });
   feature.querySelector('button').addEventListener('click',()=>{
     const marker=markers[selectedPoint];
     showPoint(-1);

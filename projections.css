@@ -191,3 +191,31 @@
 .finish-copy h3{margin-top:11px}
 .finish-photo{width:100%;height:100px;border-radius:8px;object-fit:cover}
 @media(max-width:365px){.building-feature{grid-template-columns:1fr}}
+
+.feature-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.building-feature .photo-action,.projection-intro-link,#projects .heading .text-link{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:8px 14px;border:1px solid #47716b7a;border-radius:100px;
+  background:#ffffff56;color:#153a30;font-weight:650;line-height:1.35;
+  cursor:pointer;text-decoration:none;box-shadow:inset 0 1px 0 #ffffff9e;
+  transition:background .22s ease,border-color .22s ease;
+}
+.building-feature .photo-action{margin:0}
+.building-feature .photo-action:hover,.projection-intro-link:hover,#projects .heading .text-link:hover{
+  background:#f6fff4bc;border-color:#427767;
+}
+#projects .heading .text-link,.projection-intro-link{margin-block:5px}
+#portfolio-photo-groups{display:grid;gap:12px;margin-top:28px}
+.portfolio-photo-group{border:1px solid #aebfb2;border-radius:14px;background:#ffffff48}
+.portfolio-photo-group summary{padding:14px 18px;font-weight:700}
+.portfolio-photo-group:not([open]) summary:hover{background:#e2edde;border-radius:14px}
+.portfolio-photo-group .detail-gallery-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0 16px 16px;
+}
+.portfolio-photo-group figure{min-width:0}
+.portfolio-photo-group img{aspect-ratio:4/3;object-fit:contain;background:#20332d;border-radius:6px}
+.portfolio-photo-group figcaption{font-size:.84rem;margin-top:5px;color:#42564f}
+.portfolio-photo-group figcaption a:hover{text-decoration-thickness:2px}
+@media(max-width:700px){.portfolio-photo-group .detail-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.portfolio-photo-group .detail-gallery-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.building-feature .photo-action,.projection-intro-link,#projects .heading .text-link{transition:none}}

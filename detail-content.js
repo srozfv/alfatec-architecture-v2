@@ -86,3 +86,60 @@ const detailContext = {
     ]
   }
 };
+
+const openProjectPhotos = {
+  "clever": [
+    {
+      "image": "clever-commons.webp",
+      "alt": "Clever Park со стороны города",
+      "source": "https://commons.wikimedia.org/wiki/File:Clever_Park_%D0%B2_%D0%BF%D0%B0%D1%81%D0%BC%D1%83%D1%80%D0%BD%D1%83%D1%8E_%D0%BF%D0%BE%D0%B3%D0%BE%D0%B4%D1%83.jpg",
+      "credit": "Alexander Yampolsky · Wikimedia Commons",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "licenseName": "CC BY-SA 2.0"
+    }
+  ],
+  "kandinsky": [
+    {
+      "image": "kandinsky-commons.webp",
+      "alt": "Уличный ракурс дома «Кандинский»",
+      "source": "https://commons.wikimedia.org/wiki/File:Kandinsky_building_%28Yekaterinburg%29.jpg",
+      "credit": "Dmitry Pechenkov · Wikimedia Commons",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licenseName": "CC BY-SA 4.0"
+    }
+  ],
+  "kazan": [
+    {
+      "image": "kazan-entry-commons.webp",
+      "alt": "Вход в жилой комплекс «Лазурные Небеса»",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C._%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%C2%AB%D0%9B%D0%B0%D0%B7%D1%83%D1%80%D0%BD%D1%8B%D0%B5_%D0%BD%D0%B5%D0%B1%D0%B5%D1%81%D0%B0%C2%BB_%281%29.JPG",
+      "credit": "MarSaf · Wikimedia Commons",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licenseName": "CC BY-SA 4.0"
+    },
+    {
+      "image": "kazan-context-commons.webp",
+      "alt": "Башня «Лазурные Небеса» в городской панораме",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C._%D0%9C%D0%B5%D0%B6%D0%B4%D1%83%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BD%D0%BD%D0%BE-%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%C2%AB%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%C2%BB_%D0%B8_%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%C2%AB%D0%9B%D0%B0%D0%B7%D1%83%D1%80%D0%BD%D1%8B%D0%B5_%D0%BD%D0%B5%D0%B1%D0%B5%D1%81%D0%B0%C2%BB.JPG",
+      "credit": "MarSaf · Wikimedia Commons",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "licenseName": "CC BY-SA 4.0"
+    }
+  ]
+};
+
+function projectPhotos(item) {
+  const {image, alt, source, credit} = item;
+  const photos = [
+    {image,alt,source,credit},
+    ...(item.gallery || []).map(photo => ({source,credit,...photo})),
+    ...(detailContext[item.id]?.photos || []),
+    ...(openProjectPhotos[item.id] || [])
+  ];
+  return [...new Map(photos.map(photo => [photo.image, photo])).values()];
+}
+
+function projectPhotoFigure(photo) {
+  return `<figure><a href="assets/${photo.image}" target="_blank" rel="noopener" aria-label="Открыть крупнее: ${photo.alt}"><img src="assets/${photo.image}" alt="${photo.alt}" loading="lazy" decoding="async"></a>
+    <figcaption><a href="${photo.source}">${photo.credit}</a>${photo.license ? ` · <a href="${photo.license}">${photo.licenseName}</a> · уменьшенный снимок` : ''}</figcaption></figure>`;
+}

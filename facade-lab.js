@@ -34,6 +34,7 @@ uniform vec2 uRotation;
 uniform vec2 uFit;
 uniform vec3 uOffset;
 varying vec3 vColor;
+varying vec3 vSurface;
 
 void main() {
   vec3 p = aPosition + uOffset;
@@ -45,13 +46,19 @@ void main() {
   p = vec3(p.x, cx * p.y - sx * p.z, sx * p.y + cx * p.z);
   gl_Position = vec4(p.xy * uFit * 3.18, -.65 * p.z, 5.85 - p.z);
   vColor = aColor;
+  vSurface = aPosition;
 }`;
 
 const fragmentSource = `
 precision mediump float;
 varying vec3 vColor;
+varying vec3 vSurface;
 void main() {
-  gl_FragColor = vec4(vColor, 1.0);
+  vec3 grainCell = floor(vSurface * 135.0);
+  float grain = fract(sin(dot(grainCell, vec3(12.9898, 78.233, 37.719))) * 43758.5453) - .5;
+  float sheen = .06 * smoothstep(.1, .95, sin(vSurface.y * 1.8 + vSurface.x * 2.5) * .5 + .5);
+  vec3 lit = vColor * (.94 + sheen + grain * .045);
+  gl_FragColor = vec4(lit, 1.0);
 }`;
 
 function compileProgram(gl) {

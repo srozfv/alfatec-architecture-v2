@@ -26,6 +26,18 @@ photoGrid.innerHTML = projects.map(item => `
     <span class="photo"><img src="assets/${item.image}" alt="${item.alt}" loading="lazy"></span>
     <h3>${item.title}</h3><p>${item.category}</p>
   </a>`).join('');
+const photoGroups = document.querySelector('#portfolio-photo-groups');
+photoGroups.innerHTML = projects.map(item => `
+  <details class="portfolio-photo-group" id="photos-${item.id}" data-city="${projectCity(item)}" tabindex="-1">
+    <summary>${item.title}</summary>
+    <div class="detail-gallery-grid">${projectPhotos(item).map(projectPhotoFigure).join('')}</div>
+  </details>`).join('');
+function openLinkedGallery() {
+  const gallery = document.getElementById(location.hash.slice(1));
+  if (gallery?.classList.contains('portfolio-photo-group')) gallery.open = true;
+}
+window.addEventListener('hashchange', openLinkedGallery);
+openLinkedGallery();
 document.querySelector('#solution-grid').innerHTML = solutions.map(item => card(item, 'solution')).join('');
 
 const filters = document.querySelectorAll('#project-filters button');
@@ -33,7 +45,7 @@ filters.forEach(button => button.addEventListener('click', () => {
   const filter = button.dataset.filter;
   filters.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
   grid.classList.toggle('is-filtered', filter !== 'all');
-  [grid, photoGrid].forEach(container => {
+  [grid, photoGrid, photoGroups].forEach(container => {
     container.querySelectorAll('[data-city]').forEach(card => {
       card.hidden = filter !== 'all' && card.dataset.city !== filter;
     });

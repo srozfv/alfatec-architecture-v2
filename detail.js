@@ -18,11 +18,7 @@ if (item) {
   document.title = item.title + ' — АльфаТэк';
 
   const context = detailContext[item.id];
-  const photos = isProject || isSolution ? [
-    {image:item.image, alt:item.alt, source:item.source, credit:item.credit},
-    ...(item.gallery || []).map(photo => ({source:item.source, credit:item.credit, ...photo})),
-    ...context.photos
-  ] : [];
+  const photos = isProject || isSolution ? projectPhotos(item) : [];
   const sections = (isSolution ? item.advantages : item.highlights).map(line => `<li>${line}</li>`).join('');
   const details = isSolution
     ? `<h3>Что подготовить для расчёта</h3><ul>${solutionSpecs[item.id].map(line => `<li>${line}</li>`).join('')}</ul>`
@@ -50,9 +46,7 @@ if (item) {
       ${group.key === 'service' ? `<a href="${item.source}">${item.credit}</a>` : ''}</div>
       <aside class="detail-note">${details}</aside>
     </section>
-    ${photos.length ? `<section class="section shell detail-gallery" id="gallery"><h2>${isProject ? 'Фотографии объекта' : 'Примеры применения'}</h2><div class="detail-gallery-grid">${photos.map(photo => `
-      <figure><a href="assets/${photo.image}" target="_blank" rel="noopener" aria-label="Открыть крупнее: ${photo.alt}"><img src="assets/${photo.image}" alt="${photo.alt}" loading="lazy"></a>
-      <figcaption><a href="${photo.source}">${photo.credit}</a></figcaption></figure>`).join('')}</div></section>` : ''}
+    ${photos.length ? `<section class="section shell detail-gallery" id="gallery" tabindex="-1"><h2>${isProject ? 'Фотографии объекта' : 'Примеры применения'}</h2><div class="detail-gallery-grid">${photos.map(projectPhotoFigure).join('')}</div></section>` : ''}
     ${isProject ? `<section class="projection" id="project-projections" tabindex="-1" data-projection data-project="${item.id}"></section>` : ''}
     `;
   track(group.key + '_open', item.id);
