@@ -184,8 +184,13 @@ footer{padding-block:42px}
 .company-facts>div{border-top:1px solid var(--line);padding-top:15px}
 .company-facts dt{font-weight:750;font-size:clamp(1.1rem,2vw,1.45rem);margin-bottom:6px;letter-spacing:-.025em}
 .company-facts dd{margin:0;color:var(--muted);max-width:43ch}
-.scene h2{font-size:clamp(3rem,8vw,8.2rem);line-height:.91}
-.scene-copy{max-width:55rem}
+.scene h2{
+  font-size:clamp(3rem,8vw,8.2rem);
+  font-size:min(clamp(3rem,8vw,8.2rem),13cqi);
+  line-height:.91;
+  overflow-wrap:normal;
+}
+.scene-copy{max-width:55rem;container-type:inline-size}
 .scene-copy>.pill{margin-top:24px}
 .glass-scene{--photo-position:50% 44%}
 .vent-scene{--photo-position:50% 54%}
@@ -212,7 +217,10 @@ footer{padding-block:42px}
   .bar,.hero-cinema,.scene{--bar-height:65px}
   .hero-content{grid-template-columns:minmax(0,1fr);gap:18px}
   .hero-cinema h1{font-size:clamp(2.8rem,13vw,5.1rem)}
-  .scene h2{font-size:clamp(2.65rem,11vw,5.1rem)}
+  .scene h2{
+    font-size:clamp(2.65rem,11vw,5.1rem);
+    font-size:min(clamp(2.65rem,11vw,5.1rem),13cqi);
+  }
   .hero-intro{margin-top:16px}
   .scene-credit{justify-items:start;width:max-content;padding-bottom:0}
   .company-facts{grid-template-columns:1fr;margin-top:26px}
