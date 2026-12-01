@@ -1,2 +1,3 @@
-# alfatec-architecture-v2
-Вторая дизайн-концепция сайта «АльфаТэк»
+# АльфаТэк — второй вариант сайта
+
+[Открыть демо](https://srozfv.github.io/alfatec-architecture-v2/)
