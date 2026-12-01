@@ -91,7 +91,6 @@
   line-height:1;
   letter-spacing:-.052em;
 }
-.projection-note{color:var(--projection-muted);font-size:.92rem;margin:21px 0 19px}
 .projection-link{text-decoration:none}
 .projection-intro-link{display:inline-flex;min-height:44px;align-items:center;font-weight:650;text-underline-offset:.2em}
 @media(max-width:850px){
@@ -140,7 +139,6 @@
 .building-parts p{margin:0 0 8px}
 .building-parts ul{display:flex;flex-wrap:wrap;gap:5px 16px;margin:0;padding:0;list-style:none}
 .building-parts li::before{content:"";display:inline-block;width:6px;height:6px;margin:0 6px 2px 0;background:#397566}
-.portfolio-model-note{margin-top:16px;color:var(--muted);font-size:.92rem}
 .portfolio-photos{margin-top:clamp(46px,7vw,100px)}
 .portfolio-photos>h3{font-size:clamp(1.7rem,4vw,3.8rem);line-height:1.04;letter-spacing:-.055em;margin-bottom:18px}
 .project-photos-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 14px}

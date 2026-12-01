@@ -59,8 +59,7 @@
 .glass-button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--ink)}
 .facade-lab :focus-visible{outline-color:var(--green)}
 .lab-description h3{font-size:clamp(1.6rem,3vw,2.8rem);letter-spacing:-.045em;line-height:1.04;margin-bottom:12px}
-.lab-description p,.lab-caption{color:#d7e5e3}
-.lab-caption{font-size:.92rem;border-top:1px solid #a7d8d344;padding-top:16px}
+.lab-description p{color:#d7e5e3}
 .lab-description.changed{animation:appear .38s var(--ease) both}
 .lab-fallback{
   position:absolute;inset:14% 12%;

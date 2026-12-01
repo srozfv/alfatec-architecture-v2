@@ -29,7 +29,7 @@ const solutions = [
     description: 'Офисные и цельностеклянные конструкции для переговорных, рабочих зон и холлов.',
     use: 'Офисы, переговорные, общественные интерьеры.',
     advantages: ['Сохраняют свет и визуальные связи между зонами.', 'Профиль, стекло и двери подбираются по задаче.', 'Требования к приватности и акустике можно учесть при выборе заполнения.'],
-    source: 'https://arquitecturaviva.com/works/centro-financiero-bcc-grupo-cajamar-almeria', credit: 'Интерьерный референс · Arquitectura Viva'
+    source: 'https://arquitecturaviva.com/works/centro-financiero-bcc-grupo-cajamar-almeria', credit: 'Интерьер · Arquitectura Viva'
   },
   {
     id: 'fire', group: 'special', category: 'Противопожарные решения', title: 'Огнестойкое остекление',
@@ -37,7 +37,7 @@ const solutions = [
     description: 'Светопрозрачные двери, окна, витражи и перегородки для участков с требованиями огнестойкости.',
     use: 'Внутренние и наружные конструкции по требованиям проектной документации.',
     advantages: ['Помогает сохранить визуальную открытость.', 'Класс огнестойкости и комплектность проверяются по документам на выбранную систему.'],
-    source: 'https://www.modlar.com/photos/10523/150-north-riverside-reception/', credit: 'Интерьерный референс · Modlar. На фото не подтверждается класс огнестойкости.'
+    source: 'https://www.modlar.com/photos/10523/150-north-riverside-reception/', credit: 'Интерьер 150 North Riverside · Modlar'
   },
   {
     id: 'roof', group: 'special', category: 'Зенитное остекление', title: 'Фонари и стеклянные кровли',
@@ -45,7 +45,7 @@ const solutions = [
     description: 'Светопрозрачные конструкции над атриумами, галереями и общественными зонами.',
     use: 'Атриумы, зимние сады, галереи.',
     advantages: ['Верхний свет достигает зон далеко от фасада.', 'Форму и разбивку остекления можно согласовать с несущими конструкциями.', 'Снеговую нагрузку и водоотвод учитывают при проектировании.'],
-    source: 'https://www.jansen.com/en/building-systems-profile-systems-steel/references/overview-of-references/detail/lumina-san-isidro-buenos-aires.html', credit: 'Интерьерный референс · Jansen'
+    source: 'https://www.jansen.com/en/building-systems-profile-systems-steel/references/overview-of-references/detail/lumina-san-isidro-buenos-aires.html', credit: 'Интерьер · Jansen'
   }
 ];
 

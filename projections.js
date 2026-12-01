@@ -356,7 +356,7 @@ function mountProjection(root) {
         </div>
         <div class="projection-copy">
           <p class="projection-city"></p><h3></h3><p class="projection-description"></p>
-          <p class="projection-note">Схема по фотографиям. Пропорции приблизительные.</p>
+
           ${fixed ? `<a class="projection-link" href="index.html?object=${key}#project-projections">Все проекции</a>` : '<a class="projection-link" href="">Смотреть объект</a>'}
         </div>
       </div>
@@ -405,7 +405,7 @@ function mountBuilding(root) {
       <img alt="" decoding="async">
       <div>
         <p class="feature-title"></p><p class="feature-copy"></p>
-        <p class="feature-credit" hidden><a></a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · уменьшенный снимок</p>
+        <p class="feature-credit" hidden><a href="photo-credits.html">Автор фото</a></p>
         <div class="feature-actions">
           <a class="photo-action" data-photo-jump href="${document.getElementById('gallery') ? '#gallery' : '#photos-'+key}">Дополнительные ракурсы</a>
           <button type="button" class="photo-action feature-close">Закрыть</button>
@@ -486,11 +486,7 @@ function mountBuilding(root) {
       feature.querySelector('.feature-title').textContent=name;
       feature.querySelector('.feature-copy').textContent=copy;
       const image=feature.querySelector('img');
-      if (credit) {
-        const attribution=feature.querySelector('.feature-credit a');
-        attribution.href=credit;
-        attribution.textContent='Фото: MarSaf / Wikimedia Commons';
-      }
+      if (credit) feature.querySelector('.feature-credit a').href='photo-credits.html#'+photo;
       image.src='assets/'+photo;
       image.alt=name+' — '+model.name;
     }
@@ -548,7 +544,7 @@ function mountFinishPreview(root) {
             <img class="finish-photo" alt="" loading="lazy" decoding="async">
             <h3></h3><p class="projection-description"></p>
           </div>
-          <p class="projection-note">Цвет и раскладка показаны на условном фасаде.</p>
+
           <a class="projection-link" href="#brief">Запросить расчёт</a>
         </div>
       </div>

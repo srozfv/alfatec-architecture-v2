@@ -30,3 +30,6 @@ html {scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce) {
   ::view-transition-old(root),::view-transition-new(root) {animation-duration:0s}
 }
+
+.detail-copy-project {display:block}
+.detail-copy-project>div {max-width:46rem}

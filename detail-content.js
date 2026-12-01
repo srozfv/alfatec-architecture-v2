@@ -141,5 +141,5 @@ function projectPhotos(item) {
 
 function projectPhotoFigure(photo) {
   return `<figure><a href="assets/${photo.image}" target="_blank" rel="noopener" aria-label="Открыть крупнее: ${photo.alt}"><img src="assets/${photo.image}" alt="${photo.alt}" loading="lazy" decoding="async"></a>
-    <figcaption><a href="${photo.source}">${photo.credit}</a>${photo.license ? ` · <a href="${photo.license}">${photo.licenseName}</a> · уменьшенный снимок` : ''}</figcaption></figure>`;
+    <figcaption><a href="${photo.license ? 'photo-credits.html#'+photo.image : photo.source}">${photo.license ? 'Автор фото' : photo.credit}</a></figcaption></figure>`;
 }

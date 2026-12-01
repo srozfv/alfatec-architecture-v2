@@ -23,7 +23,7 @@ if (item) {
   const details = isSolution
     ? `<h3>Что подготовить для расчёта</h3><ul>${solutionSpecs[item.id].map(line => `<li>${line}</li>`).join('')}</ul>`
     : isProject
-      ? '<h3>Об объекте</h3><p>Объект указан в портфолио компании. Описание относится к архитектуре здания. Состав работ можно уточнить у «АльфаТэк».</p>'
+      ? ''
       : '<h3>Исходные данные</h3><p>Подготовьте описание объекта, стадию проекта и имеющиеся чертежи. По ним можно обсудить объём работ и следующий шаг.</p>';
 
   main.innerHTML = `
@@ -36,15 +36,15 @@ if (item) {
         ${isProject ? '<a class="button button-outline" href="#project-projections">Проекции</a>' : ''}</div>
       </div>
       ${isProject
-        ? `<figure class="detail-building"><div data-building-model="${item.id}"></div><figcaption>Схематичная 3D-модель по фотографиям объекта</figcaption></figure>`
+        ? `<figure class="detail-building"><div data-building-model="${item.id}"></div></figure>`
         : `<figure><img src="assets/${item.image}" alt="${item.alt}" fetchpriority="high"><figcaption>${isSolution ? `<a href="${item.source}">${item.credit}</a>` : 'Пример фасадного решения'}</figcaption></figure>`}
     </div></section>
-    <section class="section shell detail-copy">
+    <section class="section shell detail-copy${isProject ? ' detail-copy-project' : ''}">
       <div><p class="eyebrow">${isSolution ? 'Решение' : isProject ? 'Архитектура' : 'Этапы работы'}</p><h2>${isSolution ? 'Применение' : isProject ? 'Особенности фасада' : 'Что входит в услугу'}</h2>
       ${isSolution ? `<p>${item.use}</p>` : ''}<ul>${sections}</ul>
       <div class="detail-context"><h3>${context.title}</h3>${context.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}</div>
       ${group.key === 'service' ? `<a href="${item.source}">${item.credit}</a>` : ''}</div>
-      <aside class="detail-note">${details}</aside>
+      ${details ? `<aside class="detail-note">${details}</aside>` : ''}
     </section>
     ${photos.length ? `<section class="section shell detail-gallery" id="gallery" tabindex="-1"><h2>${isProject ? 'Фотографии объекта' : 'Примеры применения'}</h2><div class="detail-gallery-grid">${photos.map(projectPhotoFigure).join('')}</div></section>` : ''}
     ${isProject ? `<section class="projection" id="project-projections" tabindex="-1" data-projection data-project="${item.id}"></section>` : ''}
