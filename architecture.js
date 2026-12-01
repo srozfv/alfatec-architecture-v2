@@ -111,9 +111,22 @@ function enhanceProjectStory(story) {
   const framesContainer = visual.querySelector('.story-frames');
   const steps = Array.from(story.querySelectorAll('.story-step'));
   let frames = [];
+  let requestedIndex = -1;
 
-  function showFrame(index) {
-    frames.forEach((frame, position) => frame.toggleAttribute('data-active', position === index));
+  async function showFrame(index) {
+    requestedIndex = index;
+    const frame = frames[index];
+    frame.loading = 'eager';
+
+    try {
+      await frame.decode();
+    } catch {
+      return;
+    }
+
+    if (requestedIndex === index) {
+      frames.forEach((item, position) => item.toggleAttribute('data-active', position === index));
+    }
   }
 
   const observer = new IntersectionObserver(entries => {
@@ -123,6 +136,7 @@ function enhanceProjectStory(story) {
 
   function updateLayout() {
     observer.disconnect();
+    requestedIndex = -1;
     if (layout.matches && frames.length === 0) {
       frames = steps.map(step => {
         const frame = step.querySelector('img').cloneNode();
