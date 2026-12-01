@@ -99,6 +99,53 @@ form.addEventListener('submit', event => {
   track('lead_draft');
 });
 document.querySelector('#email-draft').addEventListener('click', () => track('lead_email_click'));
+
+function enhanceProjectStory(story) {
+  const layout = matchMedia('(min-width: 900px) and (min-height: 580px) and (prefers-reduced-motion: no-preference)');
+  const visual = story.querySelector('.story-visual');
+  const framesContainer = visual.querySelector('.story-frames');
+  const steps = Array.from(story.querySelectorAll('.story-step'));
+  let frames = [];
+
+  function showFrame(index) {
+    frames.forEach((frame, position) => frame.toggleAttribute('data-active', position === index));
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    const activeStep = entries.find(entry => entry.intersectionRatio >= .5);
+    if (activeStep) showFrame(steps.indexOf(activeStep.target));
+  }, {threshold:.5});
+
+  function updateLayout() {
+    observer.disconnect();
+    if (layout.matches && frames.length === 0) {
+      frames = steps.map(step => {
+        const frame = document.createElement('img');
+        frame.alt = '';
+        frame.loading = 'lazy';
+        frame.decoding = 'async';
+        frame.src = step.querySelector('img').getAttribute('src');
+        return frame;
+      });
+      framesContainer.append(...frames);
+    }
+    visual.hidden = !layout.matches;
+    story.classList.toggle('is-sticky-story', layout.matches);
+    if (layout.matches) {
+      showFrame(0);
+      steps.forEach(step => observer.observe(step));
+    }
+  }
+
+  updateLayout();
+  layout.addEventListener('change', updateLayout);
+}
+
+if ('IntersectionObserver' in window) {
+  const story = document.querySelector('.story-walkthrough');
+  if (story) enhanceProjectStory(story);
+}
+
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const reveal = new IntersectionObserver(entries => {
     entries.filter(entry => entry.isIntersecting).forEach(({target}) => {
