@@ -128,6 +128,15 @@ const openProjectPhotos = {
   ]
 };
 
+const facadePhotoCredits = [{
+  image: 'vent-facade-1440.webp',
+  alt: 'Алюминиевые панели фасада RMIT в Мельбурне',
+  source: 'https://commons.wikimedia.org/wiki/File:Exterior_Panels.jpg',
+  credit: 'AAM123 · Wikimedia Commons',
+  license: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  licenseName: 'CC BY-SA 3.0'
+}];
+
 function projectPhotos(item) {
   const {image, alt, source, credit} = item;
   const photos = [

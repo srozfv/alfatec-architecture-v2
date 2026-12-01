@@ -203,7 +203,7 @@ footer p,.footer-note {color:#b9c6d3}
 .detail-context h3 {font-size:1.35rem}
 .detail-note {padding:1.2rem 1.4rem;background:#e8edef;border-left:3px solid #ba6a26;align-self:start}
 .detail-gallery {padding-top:0}
-.detail-gallery-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.detail-gallery-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1rem}
 .detail-gallery figcaption {color:var(--muted)}
 .detail-gallery figure a {display:block}
 @media(max-width:65rem) {.project-grid {grid-auto-columns:calc((100% - 1rem) / 2)}}

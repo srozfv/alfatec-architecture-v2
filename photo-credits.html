@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Авторы фотографий — АльфаТэк</title>
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="architecture.css?v=clean-copy">
-  <script defer src="detail-content.js?v=clean-copy"></script>
+  <link rel="stylesheet" href="architecture.css?v=photo-quality">
+  <script defer src="detail-content.js?v=photo-quality"></script>
   <style>
     .credit-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:16px;margin-top:32px}
     .credit-list figure {border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff8;scroll-margin-top:100px}
-    .credit-list img {aspect-ratio:4/3;object-fit:contain;background:#20332d}
+    .credit-list img {aspect-ratio:4/3;object-fit:scale-down;background:#20332d}
     .credit-list figcaption {padding:16px}
     .credit-list h2 {font-size:1.15rem;letter-spacing:-.02em;line-height:1.25;margin-bottom:8px}
     .credit-list p {font-size:.92rem;margin:6px 0}
@@ -27,7 +27,7 @@
   </main>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const photos = Object.values(openProjectPhotos).flat();
+      const photos = [...facadePhotoCredits, ...Object.values(openProjectPhotos).flat()];
       document.querySelector('#photo-credits').innerHTML = photos.map(photo => `
         <figure id="${photo.image}">
           <img src="assets/${photo.image}" alt="${photo.alt}" loading="lazy">

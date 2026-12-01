@@ -125,11 +125,8 @@ function enhanceProjectStory(story) {
     observer.disconnect();
     if (layout.matches && frames.length === 0) {
       frames = steps.map(step => {
-        const frame = document.createElement('img');
+        const frame = step.querySelector('img').cloneNode();
         frame.alt = '';
-        frame.loading = 'lazy';
-        frame.decoding = 'async';
-        frame.src = step.querySelector('img').getAttribute('src');
         return frame;
       });
       framesContainer.append(...frames);

@@ -146,7 +146,7 @@ footer{padding-block:42px}
 }
 .hero-cinema{padding:0}
 .scene-media,.scene-media::after{position:absolute;inset:0}
-.scene-media{z-index:-1;overflow:hidden}
+.scene-media{z-index:-1;overflow:hidden;container-type:size}
 .scene-media::after{
   content:"";
   background:linear-gradient(90deg,#0b1713c9,#0b17134f 65%,#0b17131f),linear-gradient(0deg,#0b1713d9,transparent 65%);
@@ -154,7 +154,7 @@ footer{padding-block:42px}
 }
 .scene-image{width:100%;height:100%;object-fit:cover;object-position:var(--photo-position,center)}
 .hero-cinema .scene-image{animation:cinema-open 1.4s var(--ease) both}
-@keyframes cinema-open{from{transform:scale(1.055);opacity:.84}to{transform:none;opacity:1}}
+@keyframes cinema-open{from{opacity:.84}to{transform:none;opacity:1}}
 .scene-body{padding-block:clamp(72px,12vh,156px) clamp(36px,8vh,104px)}
 .hero-content{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:28px}
 .hero-content .label,.hero-content h1{animation:cinema-title .9s .08s var(--ease) both}
@@ -187,7 +187,7 @@ footer{padding-block:42px}
 .scene-copy{max-width:55rem;container-type:inline-size}
 .scene-copy>.pill{margin-top:24px}
 .glass-scene{--photo-position:50% 44%}
-.vent-scene{--photo-position:50% 54%}
+.vent-scene{--photo-position:50% 42%}
 .entry-scene{--photo-position:50% 61%}
 .project-scene{--photo-position:50% 42%}
 .vent-scene .scene-copy{margin-left:auto}
@@ -204,7 +204,7 @@ footer{padding-block:42px}
       animation-timeline:--facade-scene;
       animation-range:cover 0% cover 100%;
     }
-    @keyframes facade-drift{from{transform:scale(1.06) translateY(-2%)}to{transform:scale(1.06) translateY(2%)}}
+    @keyframes facade-drift{from{transform:scale(1.035) translateY(-1.35%)}to{transform:scale(1.035) translateY(1.35%)}}
   }
 }
 @media(max-width:710px){
@@ -234,7 +234,7 @@ footer{padding-block:42px}
 }
 .story-intro>p,.story-note p{font-size:clamp(1.02rem,1.55vw,1.25rem);max-width:38ch;color:#e0e9df}
 .story-steps{display:grid;gap:12px}
-.story-step>img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.story-step>img{width:100%;aspect-ratio:16/10;object-fit:scale-down}
 .story-step-inner{padding-block:26px 42px}
 .story-note{width:min(100%,36rem);container-type:inline-size}
 .story-note h3{
@@ -257,14 +257,14 @@ footer{padding-block:42px}
   overflow:clip;
 }
 .story-frames,.story-frames img,.story-frames::after{position:absolute;inset:0;width:100%;height:100%}
+.story-frames{container-type:size}
 .story-frames img{
   object-fit:cover;
   opacity:0;
-  transform:scale(1.045);
-  transition:opacity .7s var(--ease),transform 1.15s var(--ease);
+  transition:opacity .7s var(--ease);
 }
 .story-frames img:first-child{opacity:1}
-.story-frames img[data-active]{opacity:1;transform:none}
+.story-frames img[data-active]{opacity:1}
 .story-frames::after{
   content:"";
   background:linear-gradient(90deg,#0b1713c4,transparent 71%),linear-gradient(0deg,#0b1713c9,transparent 55%);
@@ -332,3 +332,19 @@ footer{padding-block:42px}
 @media(max-width:710px){.hero-cinema h1{font-size:min(clamp(2.8rem,13vw,5.1rem),17cqi)}}
 @media(max-width:365px){.materials{grid-template-columns:1fr}}
 
+
+/* Preserve native detail when an immersive frame exceeds the photo dimensions. */
+@container (width > 1440px) or (height > 1000px){
+  .hero-cinema .scene-image,.story-frames img[src*="clever"]{object-fit:scale-down}
+}
+@container (width > 1740px) or (height > 1160px){
+  .entry-scene .scene-image,.story-frames img[src$="/door.webp"]{object-fit:scale-down;animation:none}
+}
+@container (width > 2700px) or (height > 1800px){
+  .glass-scene .scene-image,.vent-scene .scene-image,.story-frames img[src*="facade-"]{object-fit:scale-down;animation:none}
+}
+@media(min-width:900px){
+  .project-scene .scene-image{width:58%;margin-left:auto;object-fit:scale-down;object-position:center;animation:none}
+  .project-scene .scene-media::after{background:linear-gradient(90deg,#172521 34%,#17252145 65%,transparent),linear-gradient(0deg,#172521ac,transparent 58%)}
+  .project-scene .scene-copy{max-width:min(42rem,53%)}
+}
