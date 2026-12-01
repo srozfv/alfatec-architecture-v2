@@ -143,6 +143,13 @@ const facadePhotoCredits = [{
   credit: 'AAM123 · Wikimedia Commons',
   license: 'https://creativecommons.org/licenses/by-sa/3.0/',
   licenseName: 'CC BY-SA 3.0'
+}, {
+  image: 'compare-travertine.webp',
+  alt: 'Травертиновая облицовка фасада в Штутгарте',
+  source: 'https://commons.wikimedia.org/wiki/File:Travertine_facade_sample_2014_05.jpg',
+  credit: 'Julian Herzog · Wikimedia Commons',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  licenseName: 'CC BY 4.0'
 }];
 
 function projectPhotos(item) {

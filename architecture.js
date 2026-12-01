@@ -54,12 +54,12 @@ filters.forEach(button => button.addEventListener('click', () => {
 
 const materials = [
   ['Керамогранит','compare-porcelain.jpg','Плиты со стабильным рисунком и широким выбором форматов.'],
-  ['Натуральный камень','compare-stone.jpg','У каждой плиты свой рисунок. При подборе учитывают массу и крепление.'],
+  ['Натуральный камень','compare-travertine.webp','У каждой плиты свой рисунок. При подборе учитывают массу и крепление.','Фактура натурального травертина на фасаде'],
   ['Металлические кассеты','compare-metal.jpg','Подходят для регулярной раскладки, сложных углов и акцентных элементов.'],
   ['Фиброцемент','clever-fibre.jpg','Панели для спокойного ритма фасада с разными фактурами и цветами.']
 ];
-document.querySelector('#materials').innerHTML = materials.map(([name, image, copy]) =>
-  `<article><img src="assets/${image}" alt="${name}" loading="lazy"><h3>${name}</h3><p>${copy}</p></article>`).join('');
+document.querySelector('#materials').innerHTML = materials.map(([name, image, copy, alt = name]) =>
+  `<article><img src="assets/${image}" alt="${alt}" loading="lazy"><h3>${name}</h3><p>${copy}</p></article>`).join('');
 const compare = document.querySelector('#compare');
 compare.addEventListener('toggle', () => { if (compare.open) track('materials_open'); });
 function openComparisonFromLink() {
