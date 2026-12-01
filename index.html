@@ -1,16 +1,64 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f2f1e9"><meta name="description" content="АльфаТэк — проектирование, производство и монтаж фасадных конструкций. Каталог решений и портфолио."><title>АльфаТэк — фасадные решения</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="architecture.css"><script defer src="catalog.js"></script><script defer src="analytics.js"></script><script defer src="architecture.js"></script></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#172521"><meta name="description" content="АльфаТэк — проектирование, производство и монтаж фасадных конструкций. Каталог решений и портфолио."><title>АльфаТэк — фасадные решения</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="architecture.css?v=motion"><script defer src="catalog.js"></script><script defer src="analytics.js"></script><script defer src="architecture.js?v=motion"></script></head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="bar"><div class="frame bar-inner"><a class="brand" href="#top"><img src="mark.svg" width="36" height="34" alt=""><span>АльфаТэк</span></a><nav class="main-nav" aria-label="Основная навигация"><a href="#about">О компании</a><a href="#services">Услуги</a><a href="#catalog">Решения</a><a href="#projects">Проекты</a></nav><a class="phone" href="tel:+73432264320">+7 (343) 226-43-20</a><button type="button" class="menu-button" id="open-menu" aria-haspopup="dialog">Меню <span aria-hidden="true"></span></button></div></header>
 <dialog id="menu" aria-labelledby="menu-title"><form method="dialog" class="menu-close"><button type="submit" class="pill">Закрыть</button></form><h2 id="menu-title">Разделы сайта</h2><nav aria-label="Все разделы"><a href="#about">О компании</a><a href="#services">Услуги</a><a href="#catalog">Фасадные решения</a><a href="#compare">Материалы</a><a href="#projects">Проекты</a><a href="#careers">Карьера</a><a href="#contact">Контакты</a></nav></dialog>
 <main id="main">
-<section class="hero frame" id="top">
-<div class="hero-head"><div><p class="label"><i></i> Фасадная компания · Екатеринбург</p><h1>Фасады<br><em>для города</em></h1></div><div class="hero-side"><p>Проектируем, производим и монтируем фасадные конструкции для жилых и коммерческих зданий.</p><a class="pill dark" href="#brief">Обсудить проект</a></div></div>
-<figure class="hero-photo"><img src="assets/clever.jpg" alt="Остеклённые здания квартала Clever Park в Екатеринбурге" fetchpriority="high"><figcaption><a href="detail.html?project=clever">Clever Park</a><span>Екатеринбург</span></figcaption></figure>
+<section class="hero hero-cinema" id="top" aria-labelledby="hero-title">
+  <div class="scene-media"><img class="scene-image" src="assets/clever.jpg" alt="Остеклённые здания квартала Clever Park в Екатеринбурге" fetchpriority="high"></div>
+  <div class="frame scene-body hero-content">
+    <div><p class="label"><i></i> Фасадная компания · Екатеринбург</p>
+    <h1 id="hero-title">Архитектура<br>в деталях</h1>
+    <p class="hero-intro">Фасады и остекление. От проектирования и собственного производства до монтажа на объекте.</p>
+    <div class="scene-actions"><a class="pill scene-primary" href="#projects">Смотреть проекты</a><a class="pill scene-secondary" href="#brief">Обсудить проект</a></div></div>
+    <a class="scene-credit" href="detail.html?project=clever"><strong>Clever Park</strong><span>Екатеринбург</span></a>
+  </div>
 </section>
-<section class="frame about section" id="about"><p class="label"><i></i> О компании</p><div data-reveal><h2>От чертежа<br>до готового фасада</h2><p class="intro">Подбираем фасадную систему под архитектуру здания и требования проекта. Работаем с витражным остеклением, навесными фасадами, входными группами и другими светопрозрачными конструкциями.</p><a class="text-link" href="#services">Как устроена работа</a></div></section>
+<section class="frame about section company-story" id="about">
+  <p class="label" data-scroll-reveal><i></i> О компании</p>
+  <div><h2 data-scroll-reveal>От обмера здания<br>до монтажа фасада</h2>
+    <p class="intro" data-scroll-reveal>Конструкторский отдел «АльфаТэк» разрабатывает фасадные решения, а на собственной площадке в Екатеринбурге компания выпускает алюминиевые витражи, окна и двери по рабочей документации.</p>
+    <dl class="company-facts">
+      <div data-scroll-reveal><dt>Геодезическая съёмка в 3D</dt><dd>Когда важны точные размеры проёмов и плоскостей, обмеры переводят в 3D-модель. Она помогает привязать фасад к фактической геометрии здания.</dd></div>
+      <div data-scroll-reveal><dt>Собственное производство</dt><dd>Витражи, окна и двери изготавливают из алюминиевых профильных систем разных производителей. Готовые конструкции проходят контроль качества.</dd></div>
+    </dl>
+    <a class="text-link" href="#services">Посмотреть этапы работы</a>
+  </div>
+</section>
 <section class="ink section" id="services"><div class="frame"><div class="heading" data-reveal><div><p class="label"><i></i> Услуги</p><h2>Этапы работы</h2></div><p>Обсудим нужный объём работ, от подготовки чертежей до монтажа на объекте.</p></div><div id="service-tabs"></div></div></section>
+<section class="product-story" aria-label="Решения крупным планом">
+  <article class="scene glass-scene">
+    <div class="scene-media"><img class="scene-image" src="assets/glass.jpg" alt="Изогнутый фасад с отражающим стеклом и алюминиевым профилем" loading="lazy"></div>
+    <div class="frame scene-body">
+      <div class="scene-copy" data-scroll-reveal><p class="label"><i></i> Светопрозрачные фасады</p>
+      <h2>Панорамное<br>остекление</h2><p>В алюминиевый профиль устанавливают стекло или стеклопакеты. Формат секций и раскладку стоек подбирают под проёмы, требования к свету и теплу.</p><a class="pill scene-primary" href="detail.html?solution=glass">Подробнее о решении</a></div>
+    </div>
+  </article>
+  <article class="scene vent-scene">
+    <div class="scene-media"><img class="scene-image" src="assets/stone.jpg" alt="Крупный план фасада с ритмом облицовочных панелей" loading="lazy"></div>
+    <div class="frame scene-body">
+      <div class="scene-copy" data-scroll-reveal><p class="label"><i></i> Навесные фасады</p>
+      <h2>Вентилируемые<br>фасады</h2><p>Облицовку крепят на подсистему, оставляя воздушный зазор. Формат кассет и раскладку швов согласуют с окнами, углами и архитектурой здания.</p><a class="pill scene-primary" href="detail.html?solution=vent">Подробнее о решении</a></div>
+    </div>
+  </article>
+  <article class="scene entry-scene">
+    <div class="scene-media"><img class="scene-image" src="assets/door.webp" alt="Остеклённая входная группа с алюминиевыми дверями и высокими витражами" loading="lazy"></div>
+    <div class="frame scene-body">
+      <div class="scene-copy" data-scroll-reveal><p class="label"><i></i> Двери и витражи</p>
+      <h2>Входные<br>группы</h2><p>Двери, витражи и тамбур проектируют как единую входную зону. При подборе учитывают поток людей, ширину прохода и условия эксплуатации.</p><a class="pill scene-primary" href="detail.html?solution=entry">Подробнее о решении</a></div>
+    </div>
+  </article>
+</section>
+<article class="scene project-scene" aria-labelledby="case-title">
+  <div class="scene-media"><img class="scene-image" src="assets/kazan-street.jpg" alt="Башня жилого комплекса «Лазурные Небеса» в Казани" loading="lazy"></div>
+  <div class="frame scene-body"><div class="scene-copy" data-scroll-reveal>
+    <p class="label"><i></i> Из портфолио · Казань</p>
+    <h2 id="case-title">Лазурные<br>Небеса</h2>
+    <p>На этом объекте «АльфаТэк» смонтировал вентфасад с алюминиевыми композитными панелями и витражи технических этажей. Работы выполняли с мачтовых подъёмников.</p>
+    <a class="pill scene-primary" href="detail.html?project=kazan">Смотреть объект</a>
+  </div></div>
+</article>
 <section class="frame section" id="projects"><div class="heading" data-reveal><div><p class="label"><i></i> Портфолио</p><h2>Объекты<br>«АльфаТэк»</h2></div><p>Жилые комплексы и клубные дома в Екатеринбурге и Казани. Откройте объект, чтобы посмотреть фотографии и узнать о фасаде.</p></div><div class="filters" id="project-filters" aria-label="Фильтр по городу"><button class="pill" data-filter="all" aria-pressed="true">Все объекты</button><button class="pill" data-filter="ekb" aria-pressed="false">Екатеринбург</button><button class="pill" data-filter="kazan" aria-pressed="false">Казань</button></div><div class="projects" id="project-grid"></div></section>
 <section class="tint section" id="catalog"><div class="frame"><div class="heading" data-reveal><div><p class="label"><i></i> Каталог</p><h2>Фасадные<br>решения</h2></div><p>Шесть направлений для наружного контура здания, входных зон и интерьеров.</p></div><div class="solutions" id="solution-grid"></div><details id="compare"><summary>Сравнить материалы облицовки</summary><div class="materials" id="materials"></div></details></div></section>
 <section class="frame career section" id="careers" data-reveal><div><p class="label"><i></i> Карьера</p><h2>Работа<br>в «АльфаТэк»</h2></div><div><p>Актуальные вакансии и условия работы доступны в профиле компании на hh.ru.</p><a class="pill" href="https://ekaterinburg.hh.ru/employer/1008710?tab=VACANCIES">Открыть вакансии</a></div></section>

@@ -92,10 +92,16 @@ document.querySelector('#email-draft').addEventListener('click', () => track('le
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const reveal = new IntersectionObserver(entries => {
     entries.filter(entry => entry.isIntersecting).forEach(({target}) => {
+      target.removeAttribute('data-motion-pending');
       target.classList.add('enter');
       reveal.unobserve(target);
     });
-  }, {threshold:.16});
-  document.querySelectorAll('[data-reveal]').forEach(element => reveal.observe(element));
+  }, {threshold:.12});
+  document.querySelectorAll('[data-reveal], [data-scroll-reveal]').forEach(element => {
+    if (element.getBoundingClientRect().top >= window.innerHeight) {
+      element.setAttribute('data-motion-pending', '');
+      reveal.observe(element);
+    }
+  });
 }
 
