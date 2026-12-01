@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#172521"><meta name="description" content="АльфаТэк — проектирование, производство и монтаж фасадных конструкций. Каталог решений и портфолио."><title>АльфаТэк — фасадные решения</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="architecture.css?v=type-audit"><script defer src="catalog.js"></script><script defer src="analytics.js"></script><script defer src="architecture.js?v=type-and-services"></script></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#172521"><meta name="description" content="АльфаТэк — проектирование, производство и монтаж фасадных конструкций. Каталог решений и портфолио."><title>АльфаТэк — фасадные решения</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="architecture.css?v=facade-lab"><script defer src="catalog.js"></script><script defer src="analytics.js"></script><script defer src="architecture.js?v=type-and-services"></script><link rel="stylesheet" href="facade-lab.css?v=1"><script type="module" src="facade-lab.js?v=1"></script></head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="bar"><div class="frame bar-inner"><a class="brand" href="#top"><img src="mark.svg" width="36" height="34" alt=""><span>АльфаТэк</span></a><nav class="main-nav" aria-label="Основная навигация"><a href="#about">О компании</a><a href="#services">Услуги</a><a href="#solutions-story">Решения</a><a href="#projects">Проекты</a></nav><a class="phone" href="tel:+73432264320">+7 (343) 226-43-20</a><button type="button" class="menu-button" id="open-menu" aria-haspopup="dialog">Меню <span aria-hidden="true"></span></button></div></header>
@@ -11,7 +11,7 @@
     <div><p class="label"><i></i> Фасадная компания · Екатеринбург</p>
     <h1 id="hero-title">Архитектура<br>в деталях</h1>
     <p class="hero-intro">Фасады и остекление. От проектирования и собственного производства до монтажа на объекте.</p>
-    <div class="scene-actions"><a class="pill scene-primary" href="#projects">Смотреть проекты</a><a class="pill scene-secondary" href="#brief">Обсудить проект</a></div></div>
+    <div class="scene-actions"><a class="pill scene-primary" href="#projects">Смотреть проекты</a><a class="pill scene-secondary" href="#brief">Обсудить проект</a><a class="pill scene-secondary" href="#facade-model">Фасад в 3D</a></div></div>
     <a class="scene-credit" href="detail.html?project=clever"><strong>Clever Park</strong><span>Екатеринбург</span></a>
   </div>
 </section>
@@ -69,6 +69,43 @@
     </div>
   </div>
 </section>
+<section class="facade-lab" id="facade-model" tabindex="-1" aria-labelledby="facade-model-title">
+  <div class="frame lab-inner">
+    <div class="lab-intro" data-scroll-reveal>
+      <p class="label"><i></i> Фасад в разрезе</p>
+      <h2 id="facade-model-title">Как устроен<br>вентфасад</h2>
+      <p>Посмотрите, как облицовка, крепления и основание складываются в систему. Поворачивайте модель и выбирайте слои, чтобы рассмотреть детали.</p>
+    </div>
+    <div class="lab-grid">
+      <div class="lab-stage">
+        <div class="lab-render">
+          <div class="lab-fallback" aria-hidden="true"><i></i><i></i><i></i></div>
+          <canvas hidden aria-label="Объёмная модель вентилируемого фасада"></canvas>
+        </div>
+        <div class="lab-toolbar" aria-label="Управление 3D-моделью" role="group" hidden>
+          <button type="button" class="pill glass-button" data-rotate="-1" aria-label="Повернуть модель влево">Влево</button>
+          <button type="button" class="pill glass-button" data-rotate="1" aria-label="Повернуть модель вправо">Вправо</button>
+          <button type="button" class="pill glass-button" data-explode aria-pressed="true">Разнести слои</button>
+        </div>
+      </div>
+      <div class="lab-panel">
+        <div class="lab-options" role="group" aria-label="Слои вентилируемого фасада">
+          <button class="pill glass-button" type="button" data-layer="all" aria-pressed="true">Вся система</button>
+          <button class="pill glass-button" type="button" data-layer="skin" aria-pressed="false">Облицовка</button>
+          <button class="pill glass-button" type="button" data-layer="rail" aria-pressed="false">Подсистема</button>
+          <button class="pill glass-button" type="button" data-layer="base" aria-pressed="false">Основание</button>
+        </div>
+        <div class="lab-description" aria-live="polite">
+          <h3>Вся система</h3>
+          <p>Между облицовкой и утеплителем оставляют воздушный зазор. Вес облицовки передаётся на стену через направляющие и кронштейны.</p>
+        </div>
+        <p class="lab-caption">Модель показывает принцип устройства фасада. Материалы и узлы уточняют при проектировании.</p>
+        <a class="pill scene-primary" href="detail.html?solution=vent">Подробнее о вентфасадах</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="product-story" id="solutions-story" tabindex="-1" aria-label="Решения крупным планом">
   <article class="scene glass-scene">
     <div class="scene-media"><img class="scene-image" src="assets/glass.jpg" alt="Изогнутый фасад с отражающим стеклом и алюминиевым профилем" loading="lazy"></div>

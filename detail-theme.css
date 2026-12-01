@@ -25,3 +25,8 @@ html {scroll-behavior:smooth}
 .detail-copy h2,.detail-copy h3,.detail-gallery h2 {overflow-wrap:normal;hyphens:none}
 .detail-note {background:#e5e8dc;border-color:#487b67}
 @media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
+@view-transition {navigation:auto}
+::view-transition-old(root),::view-transition-new(root) {animation-duration:.25s}
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-old(root),::view-transition-new(root) {animation-duration:0s}
+}
