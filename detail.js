@@ -39,7 +39,9 @@ if (item) {
         ${photos.length ? '<a class="button button-outline" href="#gallery">Смотреть фотографии</a>' : ''}
         ${isProject ? '<a class="button button-outline" href="#project-projections">Проекции</a>' : ''}</div>
       </div>
-      <figure><img src="assets/${item.image}" alt="${item.alt}" fetchpriority="high"><figcaption>${isProject || isSolution ? `<a href="${item.source}">${item.credit}</a>` : 'Пример фасадного решения'}</figcaption></figure>
+      ${isProject
+        ? `<figure class="detail-building"><div data-building-model="${item.id}"></div><figcaption>Схематичная 3D-модель по фотографиям объекта</figcaption></figure>`
+        : `<figure><img src="assets/${item.image}" alt="${item.alt}" fetchpriority="high"><figcaption>${isSolution ? `<a href="${item.source}">${item.credit}</a>` : 'Пример фасадного решения'}</figcaption></figure>`}
     </div></section>
     <section class="section shell detail-copy">
       <div><p class="eyebrow">${isSolution ? 'Решение' : isProject ? 'Архитектура' : 'Этапы работы'}</p><h2>${isSolution ? 'Применение' : isProject ? 'Особенности фасада' : 'Что входит в услугу'}</h2>
@@ -48,10 +50,10 @@ if (item) {
       ${group.key === 'service' ? `<a href="${item.source}">${item.credit}</a>` : ''}</div>
       <aside class="detail-note">${details}</aside>
     </section>
-    ${isProject ? `<section class="projection" id="project-projections" tabindex="-1" data-projection data-project="${item.id}"></section>` : ''}
     ${photos.length ? `<section class="section shell detail-gallery" id="gallery"><h2>${isProject ? 'Фотографии объекта' : 'Примеры применения'}</h2><div class="detail-gallery-grid">${photos.map(photo => `
       <figure><a href="assets/${photo.image}" target="_blank" rel="noopener" aria-label="Открыть крупнее: ${photo.alt}"><img src="assets/${photo.image}" alt="${photo.alt}" loading="lazy"></a>
       <figcaption><a href="${photo.source}">${photo.credit}</a></figcaption></figure>`).join('')}</div></section>` : ''}
+    ${isProject ? `<section class="projection" id="project-projections" tabindex="-1" data-projection data-project="${item.id}"></section>` : ''}
     `;
   track(group.key + '_open', item.id);
   document.querySelector('#detail-quote').addEventListener('click', () => track('brief_cta', item.id));

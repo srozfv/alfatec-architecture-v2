@@ -106,3 +106,55 @@
 }
 @media(prefers-reduced-motion:reduce){.projection-control,.projection-link{transition:none}}
 
+.portfolio-models{align-items:start}
+.model-card{
+  overflow:hidden;
+  border:1px solid #47716b68;
+  border-radius:17px;
+  background:#e9eee5;
+}
+.model-card:hover h3{text-decoration:none}
+.model-card-copy{padding:16px 18px 19px}
+.model-card-copy h3{margin-top:0}
+.model-project-link{margin-top:12px}
+.building-stage{
+  display:grid;
+  gap:4px;
+  color:#e7f4ef;
+  padding:12px;
+  background-color:#102c32;
+  background-image:linear-gradient(#8bc7c720 1px,transparent 1px),linear-gradient(90deg,#8bc7c720 1px,transparent 1px),radial-gradient(ellipse at 42% 34%,#28616185,transparent 68%);
+  background-size:27px 27px,27px 27px,100% 100%;
+}
+.building-stage canvas{
+  display:block;
+  width:100%;
+  height:clamp(210px,23vw,300px);
+  cursor:grab;
+  touch-action:pan-y;
+}
+.building-stage canvas:active{cursor:grabbing}
+.building-actions{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.building-actions :focus-visible{outline:2px solid #d5ec98;outline-offset:3px}
+.building-parts{padding:15px 18px;background:#d6e5dc;color:#1c3833;font-size:.95rem}
+.building-parts p{margin:0 0 8px}
+.building-parts ul{display:flex;flex-wrap:wrap;gap:5px 16px;margin:0;padding:0;list-style:none}
+.building-parts li::before{content:"";display:inline-block;width:6px;height:6px;margin:0 6px 2px 0;background:#397566}
+.portfolio-model-note{margin-top:16px;color:var(--muted);font-size:.92rem}
+.portfolio-photos{margin-top:clamp(46px,7vw,100px)}
+.portfolio-photos>h3{font-size:clamp(1.7rem,4vw,3.8rem);line-height:1.04;letter-spacing:-.055em;margin-bottom:18px}
+.project-photos-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 14px}
+.project-photo-card{container-type:inline-size;text-decoration:none}
+.project-photo-card .photo{border-radius:8px;aspect-ratio:1.25}
+.project-photo-card h3{font-size:min(clamp(1.06rem,1.8vw,1.55rem),12.5cqi);line-height:1.14;margin:7px 0 2px}
+.project-photo-card p{color:var(--muted);font-size:.88rem}
+.project-photo-card:hover h3{text-decoration:underline}
+.detail-building .building-stage{border-radius:16px}
+.detail-building .building-stage canvas{height:clamp(280px,35vw,470px)}
+.detail-building .building-parts{border-radius:0 0 12px 12px}
+@media(max-width:980px){.project-photos-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+  .portfolio-models .model-card:nth-child(n),.portfolio-models.is-filtered .model-card:not([hidden]){grid-column:span 12}
+  .project-photos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+

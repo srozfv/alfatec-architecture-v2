@@ -11,7 +11,21 @@ const grid = document.querySelector('#project-grid');
 function card(item, group) {
   return `<a class="${group}" href="detail.html?${group}=${item.id}" data-key="${item.id}" data-city="${item.id === 'kazan' ? 'kazan' : 'ekb'}"><span class="photo"><img src="assets/${item.image}" alt="${item.alt}" loading="lazy"></span><h3>${item.title}</h3><p>${item.category}</p></a>`;
 }
-grid.innerHTML = projects.map(item => card(item, 'project')).join('');
+const photoGrid = document.querySelector('#project-photos');
+const projectCity = item => item.id === 'kazan' ? 'kazan' : 'ekb';
+grid.innerHTML = projects.map(item => `
+  <article class="project model-card" data-city="${projectCity(item)}">
+    <div data-building-model="${item.id}"></div>
+    <div class="model-card-copy">
+      <h3>${item.title}</h3><p>${item.category}</p>
+      <a class="pill model-project-link" href="detail.html?project=${item.id}" data-key="${item.id}" data-project-link>Смотреть объект</a>
+    </div>
+  </article>`).join('');
+photoGrid.innerHTML = projects.map(item => `
+  <a class="project-photo-card" href="detail.html?project=${item.id}#gallery" data-city="${projectCity(item)}" data-key="${item.id}" data-project-link>
+    <span class="photo"><img src="assets/${item.image}" alt="${item.alt}" loading="lazy"></span>
+    <h3>${item.title}</h3><p>${item.category}</p>
+  </a>`).join('');
 document.querySelector('#solution-grid').innerHTML = solutions.map(item => card(item, 'solution')).join('');
 
 const filters = document.querySelectorAll('#project-filters button');
@@ -19,7 +33,11 @@ filters.forEach(button => button.addEventListener('click', () => {
   const filter = button.dataset.filter;
   filters.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
   grid.classList.toggle('is-filtered', filter !== 'all');
-  grid.querySelectorAll('.project').forEach(link => { link.hidden = filter !== 'all' && link.dataset.city !== filter; });
+  [grid, photoGrid].forEach(container => {
+    container.querySelectorAll('[data-city]').forEach(card => {
+      card.hidden = filter !== 'all' && card.dataset.city !== filter;
+    });
+  });
 }));
 
 const materials = [
@@ -38,7 +56,7 @@ function openComparisonFromLink() {
 window.addEventListener('hashchange', openComparisonFromLink);
 openComparisonFromLink();
 document.querySelectorAll('[data-key]').forEach(link => {
-  link.addEventListener('click', () => track(link.classList.contains('project') ? 'project_open' : 'solution_open', link.dataset.key));
+  link.addEventListener('click', () => track(link.hasAttribute('data-project-link') ? 'project_open' : 'solution_open', link.dataset.key));
 });
 
 const form = document.querySelector('#request');

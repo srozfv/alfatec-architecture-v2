@@ -57,6 +57,27 @@ const views = {
   axon:{label:'Аксонометрия',map:([x,y,z])=>[.88*x-.57*z,.25*x+.38*z-.93*y,.53*x+.81*z+.26*y],right:true,top:true}
 };
 
+const assemblies = {
+  clever:{labels:['Высотный корпус','Среднее крыло','Нижнее крыло'],offsets:[[-1.05,.3,.2],[0,0,0],[.9,0,-.3]]},
+  kandinsky:{labels:['Цоколь','Основной объём','Карниз','Боковое крыло'],offsets:[[0,-.48,0],[.13,.37,0],[.13,1.05,0],[-.9,.05,-.3]]},
+  '1905':{labels:['Основание','Нижняя секция','Высотная секция'],offsets:[[0,-.46,0],[-.72,.24,.14],[.74,.4,-.14]]},
+  kazan:{labels:['Основание','Стеклянная башня','Верхнее завершение'],offsets:[[0,-.62,0],[0,.2,0],[0,1.1,0]]},
+  lenina:{labels:['Левый корпус','Нижняя перемычка','Передний корпус','Высотный корпус'],offsets:[[-.85,.30,0],[-.15,-.44,.45],[.62,0,.68],[.82,.52,-.65]]}
+};
+
+function orbitView(yaw) {
+  const cos=Math.cos(yaw), sin=Math.sin(yaw);
+  const tilt=.39;
+  return {
+    toward:[sin,cos],
+    top:true,
+    map:([x,y,z])=>{
+      const depth=sin*x+cos*z;
+      return [cos*x-sin*z,Math.sin(tilt)*depth-Math.cos(tilt)*y,Math.cos(tilt)*depth+Math.sin(tilt)*y];
+    }
+  };
+}
+
 function partFaces(item, view) {
   const {x,z,width,depth,height,bottom,rows,cols,solid,bands,pillars} = item;
   const front = item.front || '#264552';
@@ -67,7 +88,7 @@ function partFaces(item, view) {
       const angle = 2*Math.PI*i/cols;
       return [x+width/2*Math.cos(angle),z+depth/2*Math.sin(angle)];
     });
-    const toward = view === views.front ? [0,1] : view === views.side ? [1,0] : [.55,.82];
+    const toward = view.toward || (view === views.front ? [0,1] : view === views.side ? [1,0] : [.55,.82]);
     const sides = ring.flatMap(([a,b], i) => {
       const [c,d] = ring[(i+1)%cols];
       const angle = 2*Math.PI*(i+.5)/cols;
@@ -81,21 +102,33 @@ function partFaces(item, view) {
   }
   const left=x-width/2, right=x+width/2, back=z-depth/2, near=z+depth/2;
   const faces=[];
-  if (view !== views.side) faces.push(face([[left,bottom,near],[right,bottom,near],[right,height,near],[left,height,near]],'wall',front));
-  if (view.right) faces.push(face([[right,bottom,near],[right,bottom,back],[right,height,back],[right,height,near]],'wall','#1a3544',Math.max(3,Math.round(cols*depth/width))));
+  const [towardX,towardZ]=view.toward || [view.right ? 1 : 0,view === views.side ? 0 : 1];
+  if (Math.abs(towardZ)>.015) {
+    const visibleZ=towardZ>0 ? near : back;
+    faces.push(face([[left,bottom,visibleZ],[right,bottom,visibleZ],[right,height,visibleZ],[left,height,visibleZ]],'wall',front));
+  }
+  if (Math.abs(towardX)>.015) {
+    const visibleX=towardX>0 ? right : left;
+    faces.push(face([[visibleX,bottom,near],[visibleX,bottom,back],[visibleX,height,back],[visibleX,height,near]],'wall','#1a3544',Math.max(3,Math.round(cols*depth/width))));
+  }
   if (view.top) faces.push(face([[left,height,near],[right,height,near],[right,height,back],[left,height,back]],'roof','#486470'));
   return faces;
 }
 
 function draw(canvas, model, view) {
+  if (!canvas.clientWidth || !canvas.clientHeight) return;
   const context = canvas.getContext('2d');
   if (!context) return;
   const ratio = Math.min(devicePixelRatio || 1, 2);
   const width = Math.max(1, canvas.clientWidth);
   const height = Math.max(1, canvas.clientHeight);
-  canvas.width = Math.round(width*ratio);
-  canvas.height = Math.round(height*ratio);
-  context.scale(ratio,ratio);
+  const pixelsX=Math.round(width*ratio), pixelsY=Math.round(height*ratio);
+  if(canvas.width!==pixelsX || canvas.height!==pixelsY) {
+    canvas.width=pixelsX;
+    canvas.height=pixelsY;
+  }
+  context.setTransform(ratio,0,0,ratio,0,0);
+  context.clearRect(0,0,width,height);
 
   const faces = model.parts.flatMap(item=>partFaces(item,view)).map(face=>({...face,plot:face.points.map(view.map)}));
   const points = faces.flatMap(face=>face.plot);
@@ -191,5 +224,75 @@ function mountProjection(root) {
   update();
 }
 
+function mountBuilding(root) {
+  const key=root.dataset.buildingModel;
+  const model=models[key];
+  const assembly=assemblies[key];
+  if (!model || !assembly) return;
+  root.innerHTML=`
+    <div class="building-stage">
+      <canvas role="img"></canvas>
+      <div class="building-actions">
+        <button type="button" class="projection-control" data-turn aria-label="Повернуть модель: ${model.name}">Повернуть</button>
+        <button type="button" class="projection-control" data-split aria-pressed="false" aria-label="Разобрать объёмы: ${model.name}">Разобрать объёмы</button>
+      </div>
+    </div>
+    <div class="building-parts" hidden><p>${model.description}</p><ul>${assembly.labels.map(label=>`<li>${label}</li>`).join('')}</ul></div>`;
+  const canvas=root.querySelector('canvas');
+  const turn=root.querySelector('[data-turn]');
+  const split=root.querySelector('[data-split]');
+  const parts=root.querySelector('.building-parts');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let yaw=.56, targetYaw=yaw, separation=0, targetSeparation=0;
+  let dragX=null;
+  let frame=0;
+
+  function schedule() {
+    if(!frame) frame=requestAnimationFrame(render);
+  }
+  function render() {
+    frame=0;
+    const blend=reduced.matches?1:.2;
+    const yawDelta=targetYaw-yaw;
+    const separationDelta=targetSeparation-separation;
+    yaw+=Math.abs(yawDelta)>.004?yawDelta*blend:yawDelta;
+    separation+=Math.abs(separationDelta)>.004?separationDelta*blend:separationDelta;
+    const parted=model.parts.map((item,index)=>{
+      const [x,y,z]=assembly.offsets[index];
+      return {...item,x:item.x+x*separation,z:item.z+z*separation,bottom:item.bottom+y*separation,height:item.height+y*separation};
+    });
+    draw(canvas,{parts:parted},orbitView(yaw));
+    if(blend<1 && (Math.abs(yawDelta)>.004 || Math.abs(separationDelta)>.004)) schedule();
+  }
+  function describe() {
+    canvas.setAttribute('aria-label',`${model.name}. ${targetSeparation ? 'Объёмы разнесены.' : 'Собранная модель.'} ${model.description}`);
+  }
+  canvas.addEventListener('pointerdown',event=>{
+    if (!event.isPrimary || event.button!==0) return;
+    dragX=event.clientX;
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointermove',event=>{
+    if (dragX===null || !event.isPrimary) return;
+    targetYaw+=(event.clientX-dragX)*.013;
+    dragX=event.clientX;
+    schedule();
+  });
+  canvas.addEventListener('lostpointercapture',()=>{dragX=null;});
+  turn.addEventListener('click',()=>{targetYaw+=Math.PI/4;schedule();});
+  split.addEventListener('click',()=>{
+    targetSeparation=targetSeparation?0:1;
+    split.setAttribute('aria-pressed',String(!!targetSeparation));
+    parts.hidden=!targetSeparation;
+    describe();
+    schedule();
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(canvas);
+  else window.addEventListener('resize',schedule);
+  describe();
+  schedule();
+}
+
 document.querySelectorAll('[data-projection]').forEach(mountProjection);
+document.querySelectorAll('[data-building-model]').forEach(mountBuilding);
 
