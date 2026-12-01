@@ -115,7 +115,106 @@ function partFaces(item, view) {
   return faces;
 }
 
-function draw(canvas, model, view) {
+const buildingDetails = {
+  "1905": [
+    "https://thegranum.ru/ten-1905",
+    [
+      [
+        0,
+        0.55,
+        "Остекление первых этажей",
+        "Крупные витражи разделены светлыми простенками.",
+        "1905.webp"
+      ],
+      [
+        2,
+        0.7,
+        "Высотная часть",
+        "На общем виде читается вертикальный рисунок башни.",
+        "1905-side.webp"
+      ]
+    ]
+  ],
+  "clever": [
+    "https://about.photo/clever/",
+    [
+      [
+        0,
+        0.73,
+        "Светлые пояса башни",
+        "Горизонтальные пояса разбивают тёмный фасад на крупные участки.",
+        "clever-fibre.jpg"
+      ],
+      [
+        1,
+        0.38,
+        "Нижние этажи",
+        "Со стороны аллеи видны витражи и чередование стекла с облицовкой.",
+        "clever-detail.jpg"
+      ]
+    ]
+  ],
+  "kandinsky": [
+    "https://prorus.ru/projects/zhk-kandinskij-v-ekaterinburge/",
+    [
+      [
+        1,
+        0.64,
+        "Выступающие витражи",
+        "Остеклённые выступы добавляют глубину плоскости фасада.",
+        "kandinsky-detail.jpg"
+      ],
+      [
+        2,
+        0.5,
+        "Верхний карниз",
+        "Вынесенный карниз завершает верхний объём здания.",
+        "kandinsky.jpg"
+      ]
+    ]
+  ],
+  "kazan": [
+    "https://commons.wikimedia.org/wiki/Category:Azure_Skies_(Kazan)",
+    [
+      [
+        1,
+        0.53,
+        "Горизонтальные пояса",
+        "Пояса делят округлый фасад на крупные участки.",
+        "kazan.jpg"
+      ],
+      [
+        2,
+        0.5,
+        "Завершение башни",
+        "В верхней части заметны закругление и более плотный рисунок поясов.",
+        "kazan-detail.jpg"
+      ],
+      [0,0.5,"Входная группа","Вход выделен отдельным объёмом на уровне улицы.","https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C._%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%C2%AB%D0%9B%D0%B0%D0%B7%D1%83%D1%80%D0%BD%D1%8B%D0%B5_%D0%BD%D0%B5%D0%B1%D0%B5%D1%81%D0%B0%C2%BB_(1).JPG/1280px-%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C._%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%C2%AB%D0%9B%D0%B0%D0%B7%D1%83%D1%80%D0%BD%D1%8B%D0%B5_%D0%BD%D0%B5%D0%B1%D0%B5%D1%81%D0%B0%C2%BB_(1).JPG","https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C._%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%C2%AB%D0%9B%D0%B0%D0%B7%D1%83%D1%80%D0%BD%D1%8B%D0%B5_%D0%BD%D0%B5%D0%B1%D0%B5%D1%81%D0%B0%C2%BB_(1).JPG"]
+    ]
+  ],
+  "lenina": [
+    "https://prinzip.su/flats/l8/",
+    [
+      [
+        2,
+        0.53,
+        "Светлые простенки",
+        "Светлая сетка обрамляет тёмные оконные проёмы.",
+        "lenina-detail.jpg"
+      ],
+      [
+        3,
+        0.78,
+        "Ступенчатый силуэт",
+        "Корпуса разной высоты формируют ступенчатый силуэт комплекса.",
+        "lenina.jpg"
+      ]
+    ]
+  ]
+};
+
+function draw(canvas, model, view, {finish, featured} = {}) {
   if (!canvas.clientWidth || !canvas.clientHeight) return;
   const context = canvas.getContext('2d');
   if (!context) return;
@@ -130,7 +229,9 @@ function draw(canvas, model, view) {
   context.setTransform(ratio,0,0,ratio,0,0);
   context.clearRect(0,0,width,height);
 
-  const faces = model.parts.flatMap(item=>partFaces(item,view)).map(face=>({...face,plot:face.points.map(view.map)}));
+  const faces = model.parts.flatMap((item,index)=>partFaces(item,view).map(face=>({
+    ...face,index,plot:face.points.map(view.map)
+  })));
   const points = faces.flatMap(face=>face.plot);
   const minX=Math.min(...points.map(p=>p[0])), maxX=Math.max(...points.map(p=>p[0]));
   const minY=Math.min(...points.map(p=>p[1])), maxY=Math.max(...points.map(p=>p[1]));
@@ -160,9 +261,9 @@ function draw(canvas, model, view) {
   faces.forEach(face=>{
     const corners=face.plot.map(screen);
     path(corners,true);
-    context.fillStyle=face.color;
+    context.fillStyle=finish && face.kind==='wall' && face.index===0 ? finish.color : face.color;
     context.fill();
-    context.strokeStyle='#add3ce';
+    context.strokeStyle=face.index===featured?'#d5ec98':'#add3ce';
     context.lineWidth=1.05;
     context.stroke();
     if(face.kind !== 'wall' || face.solid) return;
@@ -171,10 +272,24 @@ function draw(canvas, model, view) {
       (a[0]*(1-u)+b[0]*u)*(1-v)+(d[0]*(1-u)+c[0]*u)*v,
       (a[1]*(1-u)+b[1]*u)*(1-v)+(d[1]*(1-u)+c[1]*u)*v
     ];
+    if(finish && face.index===0) {
+      const {rows,cols,seam,offset}=finish;
+      for(let row=0;row<rows;row++) {
+        const bottom=row/rows, top=(row+1)/rows;
+        if(row) line(joint(0,bottom),joint(1,bottom),seam,1.15);
+        for(let col=1;col<=cols;col++) {
+          const x=(col-(offset && row%2 ? .5 : 0))/cols;
+          if(x<1) line(joint(x,bottom),joint(x,top),seam,1.15);
+        }
+        line(joint(.01,top-.10/rows),joint(.99,top-.10/rows),'#ffffff2c',.7);
+      }
+      return;
+    }
     for(let i=1;i<face.rows;i++) line(joint(0,i/face.rows),joint(1,i/face.rows),'#9bc7ce54',.65);
     for(let i=1;i<face.cols;i++) line(joint(i/face.cols,0),joint(i/face.cols,1),face.pillars?'#c2d7d4be':'#9bc7ce65',face.pillars?1.8:.7);
     (face.bands||[]).forEach(v=>line(joint(0,v),joint(1,v),'#d0dfbf',1.45));
   });
+  return point=>screen(view.map(point));
 }
 
 function mountProjection(root) {
@@ -228,20 +343,30 @@ function mountBuilding(root) {
   const key=root.dataset.buildingModel;
   const model=models[key];
   const assembly=assemblies[key];
-  if (!model || !assembly) return;
+  const [source,points]=buildingDetails[key] || [];
+  if (!model || !assembly || !points) return;
   root.innerHTML=`
     <div class="building-stage">
-      <canvas role="img"></canvas>
+      <div class="building-drawing">
+        <canvas role="img"></canvas>
+        <div class="building-markers" role="group" aria-label="Детали фасада">
+          ${points.map(([, ,name],index)=>`<button type="button" class="building-marker" aria-label="${name}" aria-pressed="false">${index+1}</button>`).join('')}
+        </div>
+      </div>
       <div class="building-actions">
         <button type="button" class="projection-control" data-turn aria-label="Повернуть модель: ${model.name}">Повернуть</button>
         <button type="button" class="projection-control" data-split aria-pressed="false" aria-label="Разобрать объёмы: ${model.name}">Разобрать объёмы</button>
       </div>
     </div>
-    <div class="building-parts" hidden><p>${model.description}</p><ul>${assembly.labels.map(label=>`<li>${label}</li>`).join('')}</ul></div>`;
+    <div class="building-parts" hidden><p>${model.description}</p><ul>${assembly.labels.map(label=>`<li>${label}</li>`).join('')}</ul></div>
+    <div class="building-feature" hidden><img alt="" decoding="async"><div><p class="feature-title"></p><p class="feature-copy"></p><p class="feature-credit" hidden><a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C._%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%C2%AB%D0%9B%D0%B0%D0%B7%D1%83%D1%80%D0%BD%D1%8B%D0%B5_%D0%BD%D0%B5%D0%B1%D0%B5%D1%81%D0%B0%C2%BB_(1).JPG">Фото: MarSaf / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><a href="${source}">Дополнительные ракурсы</a><button type="button" class="feature-close">Закрыть</button></div></div>`;
   const canvas=root.querySelector('canvas');
   const turn=root.querySelector('[data-turn]');
   const split=root.querySelector('[data-split]');
   const parts=root.querySelector('.building-parts');
+  const markers=Array.from(root.querySelectorAll('.building-marker'));
+  const feature=root.querySelector('.building-feature');
+  let selectedPoint=-1;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let yaw=.56, targetYaw=yaw, separation=0, targetSeparation=0;
   let dragX=null;
@@ -261,7 +386,19 @@ function mountBuilding(root) {
       const [x,y,z]=assembly.offsets[index];
       return {...item,x:item.x+x*separation,z:item.z+z*separation,bottom:item.bottom+y*separation,height:item.height+y*separation};
     });
-    draw(canvas,{parts:parted},orbitView(yaw));
+    const view=orbitView(yaw);
+    const projectPoint=draw(canvas,{parts:parted},view,{featured:points[selectedPoint]?.[0]});
+    if (projectPoint) {
+      const [x,z]=view.toward;
+      markers.forEach((marker,index)=>{
+        const [partIndex,level]=points[index];
+        const item=parted[partIndex];
+        const point=[item.x+x*item.width*.49,item.bottom+(item.height-item.bottom)*level,item.z+z*item.depth*.49];
+        const [left,top]=projectPoint(point);
+        marker.style.left=left+'px';
+        marker.style.top=top+'px';
+      });
+    }
     if(blend<1 && (Math.abs(yawDelta)>.004 || Math.abs(separationDelta)>.004)) schedule();
   }
   function describe() {
@@ -287,6 +424,28 @@ function mountBuilding(root) {
     describe();
     schedule();
   });
+  function showPoint(index) {
+    selectedPoint=index;
+    markers.forEach((marker,i)=>marker.setAttribute('aria-pressed',String(i===index)));
+    feature.hidden=index<0;
+    if(index>=0) {
+      const [, ,name,copy,photo,credit]=points[index];
+      feature.querySelector('.feature-credit').hidden=!credit;
+      feature.querySelector('.feature-title').textContent=name;
+      feature.querySelector('.feature-copy').textContent=copy;
+      const image=feature.querySelector('img');
+      image.onerror=credit ? ()=>{image.onerror=null;image.src='assets/kazan-street.jpg';feature.querySelector('.feature-credit').hidden=true;} : null;
+      image.src=credit ? photo : 'assets/'+photo;
+      image.alt=name+' — '+model.name;
+    }
+    schedule();
+  }
+  markers.forEach((marker,index)=>marker.addEventListener('click',()=>showPoint(index===selectedPoint?-1:index)));
+  feature.querySelector('button').addEventListener('click',()=>{
+    const marker=markers[selectedPoint];
+    showPoint(-1);
+    marker?.focus();
+  });
   if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(canvas);
   else window.addEventListener('resize',schedule);
   describe();
@@ -296,3 +455,68 @@ function mountBuilding(root) {
 document.querySelectorAll('[data-projection]').forEach(mountProjection);
 document.querySelectorAll('[data-building-model]').forEach(mountBuilding);
 
+
+const finishes = [
+  {name:'Керамогранит',image:'compare-porcelain.jpg',color:'#9e9b91',seam:'#3e423f',rows:5,cols:5,
+    description:'Крупные плиты со спокойной раскладкой. Длинные горизонтальные швы подчёркивают пропорции здания.'},
+  {name:'Фиброцемент',image:'clever-fibre.jpg',color:'#b8a78d',seam:'#655847',rows:7,cols:4,offset:true,
+    description:'Смещённые вертикальные стыки дробят большую плоскость фасада.'},
+  {name:'Металлические кассеты',image:'compare-metal.jpg',color:'#54818d',seam:'#162f38',rows:6,cols:8,
+    description:'Частая сетка кассет формирует строгий ритм, особенно заметный вокруг витражей и на углах.'}
+];
+
+function mountFinishPreview(root) {
+  const sample={parts:[
+    part(0,0,4.2,1.9,3.8,5,7),
+    part(.57,.98,1.29,.24,3.22,8,2,{bottom:.45,front:'#163e56',pillars:true}),
+    part(-1.15,1.01,1.09,.29,1.06,2,2,{front:'#12394a'}),
+    part(0,.01,4.32,1.98,.20,1,1,{front:'#263a40',solid:true})
+  ]};
+  root.innerHTML=`
+    <div class="projection-inner">
+      <div class="projection-heading">
+        <div><p class="projection-kicker">Материалы фасада</p><h2>Примерка облицовки</h2></div>
+        <p>Меняйте материал и сравнивайте цвет, размер панелей и раскладку швов на одном фасаде.</p>
+      </div>
+      <div class="projection-card">
+        <div class="projection-drawing"><canvas role="img"></canvas></div>
+        <div class="projection-copy finish-copy">
+          <div class="projection-controls" role="group" aria-label="Материал облицовки">
+            ${finishes.map((finish,index)=>`<button class="projection-control" type="button" data-finish="${index}" aria-pressed="false">${finish.name}</button>`).join('')}
+          </div>
+          <div aria-live="polite">
+            <img class="finish-photo" alt="" loading="lazy" decoding="async">
+            <h3></h3><p class="projection-description"></p>
+          </div>
+          <p class="projection-note">Цвет и раскладка показаны на условном фасаде.</p>
+          <a class="projection-link" href="#brief">Запросить расчёт</a>
+        </div>
+      </div>
+    </div>`;
+  const canvas=root.querySelector('canvas');
+  const buttons=Array.from(root.querySelectorAll('[data-finish]'));
+  let selected=0;
+  const view=orbitView(.5);
+  const redraw=()=>draw(canvas,sample,view,{finish:finishes[selected]});
+  function choose(index) {
+    selected=index;
+    const finish=finishes[index];
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+    root.querySelector('h3').textContent=finish.name;
+    root.querySelector('.projection-description').textContent=finish.description;
+    root.querySelector('.finish-photo').src='assets/'+finish.image;
+    canvas.setAttribute('aria-label','Демонстрационный фасад. Облицовка: '+finish.name);
+    redraw();
+  }
+  buttons.forEach((button,index)=>button.addEventListener('click',()=>choose(index)));
+  root.querySelector('.projection-link').addEventListener('click',()=>{
+    const topic=document.querySelector('#request [name=topic]');
+    topic.value='Вентилируемый фасад · '+finishes[selected].name;
+    topic.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(redraw).observe(canvas);
+  else window.addEventListener('resize',redraw);
+  choose(0);
+}
+
+document.querySelectorAll('[data-finish-preview]').forEach(mountFinishPreview);
