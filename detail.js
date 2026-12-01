@@ -36,7 +36,8 @@ if (item) {
         <p class="eyebrow">${item.category}</p><h1>${item.title}</h1>
         <p>${item.description}</p>
         <div class="actions"><a class="button button-accent" id="detail-quote" href="${quote}">Запросить расчёт</a>
-        ${photos.length ? '<a class="button button-outline" href="#gallery">Смотреть фотографии</a>' : ''}</div>
+        ${photos.length ? '<a class="button button-outline" href="#gallery">Смотреть фотографии</a>' : ''}
+        ${isProject ? '<a class="button button-outline" href="#project-projections">Проекции</a>' : ''}</div>
       </div>
       <figure><img src="assets/${item.image}" alt="${item.alt}" fetchpriority="high"><figcaption>${isProject || isSolution ? `<a href="${item.source}">${item.credit}</a>` : 'Пример фасадного решения'}</figcaption></figure>
     </div></section>
@@ -47,6 +48,7 @@ if (item) {
       ${group.key === 'service' ? `<a href="${item.source}">${item.credit}</a>` : ''}</div>
       <aside class="detail-note">${details}</aside>
     </section>
+    ${isProject ? `<section class="projection" id="project-projections" tabindex="-1" data-projection data-project="${item.id}"></section>` : ''}
     ${photos.length ? `<section class="section shell detail-gallery" id="gallery"><h2>${isProject ? 'Фотографии объекта' : 'Примеры применения'}</h2><div class="detail-gallery-grid">${photos.map(photo => `
       <figure><a href="assets/${photo.image}" target="_blank" rel="noopener" aria-label="Открыть крупнее: ${photo.alt}"><img src="assets/${photo.image}" alt="${photo.alt}" loading="lazy"></a>
       <figcaption><a href="${photo.source}">${photo.credit}</a></figcaption></figure>`).join('')}</div></section>` : ''}
