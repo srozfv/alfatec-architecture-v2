@@ -7,31 +7,6 @@ menu.querySelectorAll('nav a[href^="#"]').forEach(link => {
   });
 });
 
-const serviceRoot = document.querySelector('#service-tabs');
-serviceRoot.innerHTML = '<div class="service-buttons" role="tablist" aria-label="Этапы работы">' +
-  services.map((item, index) => `<button class="pill" id="tab-${item.id}" role="tab" aria-controls="panel-${item.id}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}">${item.title}</button>`).join('') +
-  '</div>' + services.map((item, index) => `<article class="service-panel" id="panel-${item.id}" role="tabpanel" aria-labelledby="tab-${item.id}" ${index ? 'hidden' : ''}><div class="service-copy"><h3>${item.title}</h3><p>${item.description}</p><a class="pill" href="detail.html?service=${item.id}">Об услуге</a></div><img src="assets/${item.image}" alt="${item.alt}" loading="lazy"></article>`).join('');
-const tabs = Array.from(serviceRoot.querySelectorAll('[role=tab]'));
-function selectTab(selected) {
-  tabs.forEach(tab => {
-    const active = tab === selected;
-    tab.setAttribute('aria-selected', String(active));
-    tab.tabIndex = active ? 0 : -1;
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
-  });
-}
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectTab(tab));
-  tab.addEventListener('keydown', event => {
-    const destinations = {ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1};
-    const destination = destinations[event.key];
-    if (!Number.isInteger(destination)) return;
-    event.preventDefault();
-    selectTab(tabs[destination]);
-    tabs[destination].focus();
-  });
-});
-
 const grid = document.querySelector('#project-grid');
 function card(item, group) {
   return `<a class="${group}" href="detail.html?${group}=${item.id}" data-key="${item.id}" data-city="${item.id === 'kazan' ? 'kazan' : 'ekb'}"><span class="photo"><img src="assets/${item.image}" alt="${item.alt}" loading="lazy"></span><h3>${item.title}</h3><p>${item.category}</p></a>`;
@@ -142,8 +117,7 @@ function enhanceProjectStory(story) {
 }
 
 if ('IntersectionObserver' in window) {
-  const story = document.querySelector('.story-walkthrough');
-  if (story) enhanceProjectStory(story);
+  document.querySelectorAll('.story-walkthrough').forEach(enhanceProjectStory);
 }
 
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

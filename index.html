@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#172521"><meta name="description" content="АльфаТэк — проектирование, производство и монтаж фасадных конструкций. Каталог решений и портфолио."><title>АльфаТэк — фасадные решения</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="architecture.css?v=story"><script defer src="catalog.js"></script><script defer src="analytics.js"></script><script defer src="architecture.js?v=story"></script></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#172521"><meta name="description" content="АльфаТэк — проектирование, производство и монтаж фасадных конструкций. Каталог решений и портфолио."><title>АльфаТэк — фасадные решения</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="architecture.css?v=type-and-services"><script defer src="catalog.js"></script><script defer src="analytics.js"></script><script defer src="architecture.js?v=type-and-services"></script></head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="bar"><div class="frame bar-inner"><a class="brand" href="#top"><img src="mark.svg" width="36" height="34" alt=""><span>АльфаТэк</span></a><nav class="main-nav" aria-label="Основная навигация"><a href="#about">О компании</a><a href="#services">Услуги</a><a href="#solutions-story">Решения</a><a href="#projects">Проекты</a></nav><a class="phone" href="tel:+73432264320">+7 (343) 226-43-20</a><button type="button" class="menu-button" id="open-menu" aria-haspopup="dialog">Меню <span aria-hidden="true"></span></button></div></header>
@@ -26,7 +26,49 @@
     <a class="text-link" href="#services">Посмотреть этапы работы</a>
   </div>
 </section>
-<section class="ink section" id="services" tabindex="-1"><div class="frame"><div class="heading" data-reveal><div><p class="label"><i></i> Услуги</p><h2>Этапы работы</h2></div><p>Обсудим нужный объём работ, от подготовки чертежей до монтажа на объекте.</p></div><div id="service-tabs"></div></div></section>
+<section class="project-story service-story" id="services" tabindex="-1" aria-labelledby="services-title">
+  <div class="frame story-intro">
+    <div data-scroll-reveal><p class="label"><i></i> Услуги</p><h2 id="services-title">Этапы работы</h2></div>
+    <p data-scroll-reveal>От чертежа до готового фасада. Выберите этап или пролистайте, чтобы увидеть весь процесс.</p>
+  </div>
+  <nav class="frame story-jumps" aria-label="Перейти к этапу работы">
+    <a class="pill" href="#stage-design">Проектирование</a>
+    <a class="pill" href="#stage-production">Производство</a>
+    <a class="pill" href="#stage-installation">Монтаж</a>
+  </nav>
+  <div class="story-walkthrough">
+    <div class="story-visual" aria-hidden="true" hidden>
+      <div class="story-frames"></div>
+      <div class="story-progress"><span></span></div>
+    </div>
+    <div class="story-steps">
+      <article class="story-step" id="stage-design" tabindex="-1">
+        <img src="assets/glass.jpg" alt="Изогнутый остеклённый фасад с алюминиевым профилем" loading="lazy" decoding="async">
+        <div class="frame story-step-inner"><div class="story-note">
+          <h3>Проектирование</h3>
+          <p>Учитываем геометрию здания, нагрузки и требования к эксплуатации. Подбираем систему и разрабатываем узлы, раскладку и рабочие чертежи.</p>
+          <a class="pill scene-primary" href="detail.html?service=design" aria-label="Об услуге: проектирование">Об услуге</a>
+        </div></div>
+      </article>
+      <article class="story-step" id="stage-production" tabindex="-1">
+        <img src="assets/door.webp" alt="Готовая остеклённая входная группа" loading="lazy" decoding="async">
+        <div class="frame story-step-inner"><div class="story-note">
+          <h3>Производство</h3>
+          <p>На собственной площадке изготавливаем алюминиевые витражи, окна и двери по рабочей документации. Готовые конструкции проходят контроль качества.</p>
+          <a class="pill scene-primary" href="detail.html?service=production" aria-label="Об услуге: производство">Об услуге</a>
+        </div></div>
+      </article>
+      <article class="story-step" id="stage-installation" tabindex="-1">
+        <img src="assets/clever-fibre.jpg" alt="Фасады корпусов Clever Park на фоне Екатеринбурга" loading="lazy" decoding="async">
+        <div class="frame story-step-inner"><div class="story-note">
+          <h3>Монтаж</h3>
+          <p>Проверяем готовность основания и согласуем последовательность работ. Устанавливаем конструкции на объекте и проверяем примыкания перед сдачей.</p>
+          <a class="pill scene-primary" href="detail.html?service=installation" aria-label="Об услуге: монтаж">Об услуге</a>
+        </div></div>
+      </article>
+    </div>
+  </div>
+</section>
 <section class="product-story" id="solutions-story" tabindex="-1" aria-label="Решения крупным планом">
   <article class="scene glass-scene">
     <div class="scene-media"><img class="scene-image" src="assets/glass.jpg" alt="Изогнутый фасад с отражающим стеклом и алюминиевым профилем" loading="lazy"></div>

@@ -10,6 +10,18 @@ html {scroll-behavior:smooth}
 .detail-hero .button-outline {color:var(--ink);border-color:#657971}
 .detail-hero .button-outline:hover {background:#dce7d7}
 .detail-hero .button-accent {background:var(--ink);color:var(--white)}
-.detail-hero h1 {letter-spacing:-.07em}
+.detail-hero h1 {
+  font-size:min(clamp(2rem,4.55vw,4.55rem),12cqi);
+  letter-spacing:-.07em;
+  overflow-wrap:normal;
+  hyphens:none;
+}
+.detail-copy>div,.detail-copy>aside {container-type:inline-size;min-width:0}
+.detail-copy h2 {
+  font-size:min(clamp(2rem,4vw,3.7rem),14cqi);
+  text-wrap:balance;
+}
+.detail-copy h3,.detail-context h3 {font-size:min(clamp(1.25rem,2.4vw,2.05rem),13cqi)}
+.detail-copy h2,.detail-copy h3,.detail-gallery h2 {overflow-wrap:normal;hyphens:none}
 .detail-note {background:#e5e8dc;border-color:#487b67}
 @media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
