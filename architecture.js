@@ -1,6 +1,11 @@
 const menu = document.querySelector('#menu');
 document.querySelector('#open-menu').addEventListener('click', () => menu.showModal());
-menu.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => menu.close()));
+menu.querySelectorAll('nav a[href^="#"]').forEach(link => {
+  link.addEventListener('click', () => {
+    menu.close();
+    if (link.hash === '#compare') compare.open = true;
+  });
+});
 
 const serviceRoot = document.querySelector('#service-tabs');
 serviceRoot.innerHTML = '<div class="service-buttons" role="tablist" aria-label="Этапы работы">' +
@@ -52,6 +57,11 @@ document.querySelector('#materials').innerHTML = materials.map(([name, image, co
   `<article><img src="assets/${image}" alt="${name}" loading="lazy"><h3>${name}</h3><p>${copy}</p></article>`).join('');
 const compare = document.querySelector('#compare');
 compare.addEventListener('toggle', () => { if (compare.open) track('materials_open'); });
+function openComparisonFromLink() {
+  if (location.hash === '#compare') compare.open = true;
+}
+window.addEventListener('hashchange', openComparisonFromLink);
+openComparisonFromLink();
 document.querySelectorAll('[data-key]').forEach(link => {
   link.addEventListener('click', () => track(link.classList.contains('project') ? 'project_open' : 'solution_open', link.dataset.key));
 });

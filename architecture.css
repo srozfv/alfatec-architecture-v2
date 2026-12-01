@@ -125,6 +125,21 @@ footer{padding-block:42px}
 }
 .bar :focus-visible,.scene :focus-visible,.hero-cinema :focus-visible{outline-color:var(--green)}
 .bar .menu-button:hover{background:#ffffff1a;color:white}
+.menu-contact{
+  display:inline-flex;
+  align-items:center;
+  min-height:46px;
+  margin-top:18px;
+  color:var(--green);
+  font-weight:650;
+}
+.menu-contact:focus-visible{outline-color:var(--green)}
+.scene-shortcut{
+  display:inline-flex;
+  align-items:center;
+  min-height:46px;
+}
+.scene-link-row{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:24px}
 .hero-cinema,.scene{
   --bar-height:75px;
   position:relative;
@@ -181,6 +196,7 @@ footer{padding-block:42px}
 [data-motion-pending]{opacity:0;transform:translateY(24px)}
 [data-scroll-reveal].enter{animation:reveal .83s var(--ease) both}
 [data-motion-pending]:focus-within{opacity:1;transform:none}
+[data-reveal].enter:focus-within,[data-scroll-reveal].enter:focus-within{animation:none}
 @supports (animation-timeline:view()) {
   @media (prefers-reduced-motion:no-preference) {
     .scene {view-timeline-name:--facade-scene}
